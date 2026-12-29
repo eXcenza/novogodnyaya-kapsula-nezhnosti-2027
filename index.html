@@ -876,9 +876,10 @@ let resizeTimer=0;
 addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,120);});
 resize();
 
-/* запасной салют, если CDN конфетти недоступен */
+/* Запасной салют, если CDN конфетти недоступен.
+   Рисуем только векторные кружки и квадраты палитры — без текста
+   и эмодзи, чтобы на мобильных Canvas не появлялись белые квадраты. */
 function fallbackBurst(count, big){
-  const cols=['#ffd98a','#f6c667','#ff7fa2','#fff4e0','#f0a848'];
   const ox=W/2, oy=H*(big?.4:.38);
   for(let i=0;i<count;i++){
     const a=rand(-Math.PI*.85,-Math.PI*.15), v=rand(.18,big?.62:.42);
@@ -886,9 +887,9 @@ function fallbackBurst(count, big){
       x:ox+rand(-30,30), y:oy+rand(-14,14),
       vx:Math.cos(a)*v, vy:Math.sin(a)*v,
       life:rand(900,1500), max:1500,
-      heart:Math.random()<.3, size:rand(9,17),
+      square:Math.random()<.4, size:rand(6,11),
       rot:rand(0,Math.PI*2), vr:rand(-.006,.006),
-      col:cols[Math.floor(Math.random()*cols.length)]
+      col:CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)]
     });
   }
 }
@@ -953,18 +954,19 @@ function loop(t){
       cx.globalAlpha=a; cx.drawImage(sparkSprite,shoot.x-9,shoot.y-9,18,18);
     }
   }
-  /* запасные частицы конфетти */
+  /* запасные частицы конфетти: векторные кружки и квадраты, без эмодзи */
   for(let i=parts.length-1;i>=0;i--){
     const p=parts[i];
     p.life-=dt; if(p.life<=0){parts.splice(i,1);continue;}
     p.vy+=.0011*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt;
     cx.globalAlpha=clamp(p.life/p.max,0,1);
-    if(p.heart){
+    cx.fillStyle=p.col;
+    if(p.square){
       cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
-      cx.fillStyle=p.col;cx.font=p.size+'px serif';cx.textAlign='center';cx.textBaseline='middle';
-      cx.fillText('♥',0,0);cx.restore();
+      cx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+      cx.restore();
     }else{
-      cx.drawImage(sparkSprite,p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+      cx.beginPath();cx.arc(p.x,p.y,p.size/2,0,Math.PI*2);cx.fill();
     }
   }
   cx.globalAlpha=1;
@@ -983,26 +985,17 @@ function loop(t){
 requestAnimationFrame(loop);
 
 /* ================================================================
-   КОНФЕТТИ: золотые искры + сердечки (CDN, с запасным вариантом)
+   КОНФЕТТИ: только стандартные векторные фигуры circle/square
+   в единой новогодней палитре. Никаких shapeFromText и эмодзи —
+   это устраняет белые квадраты вокруг частиц на мобильных Canvas.
    ================================================================ */
-const GOLD_COLORS=['#ffd98a','#f6c667','#f0a848','#fff4e0','#ff9e7d'];
-const PARTY_COLORS=['#ffd98a','#f6c667','#ff7fa2','#e85d8a','#fff4e0','#9db8e8'];
-/* палитра финального салюта: золото, красный, белый */
-const FINALE_GOLD=['#ffd98a','#f6c667','#f0a848','#fff0c4'];
-const FINALE_RED=['#ff4d5e','#e8324a','#ff7fa2','#c81e3a'];
-const FINALE_WHITE=['#ffffff','#fff4e0','#f4f7ff','#dfe8ff'];
-let heartShape=null, shapesMix=['circle','square'], starShape=null, sparkleShape=null;
-try{
-  if(window.confetti && confetti.shapeFromText){
-    heartShape=confetti.shapeFromText({text:'❤️',scalar:2});
-    shapesMix=['circle','square',heartShape,heartShape];
-    starShape=confetti.shapeFromText({text:'⭐',scalar:2});
-    sparkleShape=confetti.shapeFromText({text:'✨',scalar:2});
-  }
-}catch(e){/* старые версии библиотеки — обойдёмся кружочками */}
-function finaleShapes(){
-  return starShape?['circle','square',starShape,sparkleShape||starShape]:['circle','square'];
-}
+const CONFETTI_COLORS=['#FFD700','#FF6B8B','#FFF5E4','#FF3366','#F59E0B'];
+const CONFETTI_SHAPES=['circle','square'];
+/* волны финального салюта — подмножества той же палитры:
+   золотые, красные и белые залпы сохраняют своё звучание цвета */
+const FINALE_GOLD=['#FFD700','#F59E0B'];
+const FINALE_RED=['#FF3366','#FF6B8B'];
+const FINALE_WHITE=['#FFF5E4'];
 
 function fire(opts){
   if(window.confetti){
@@ -1013,26 +1006,25 @@ function fire(opts){
 }
 function smallBurst(){ // при каждом переключении карточки
   fire({particleCount:26,spread:78,startVelocity:27,gravity:.85,ticks:130,scalar:.9,
-        origin:{x:.5,y:.38},colors:GOLD_COLORS.concat(['#ff7fa2']),shapes:shapesMix});
+        origin:{x:.5,y:.38},colors:CONFETTI_COLORS,shapes:CONFETTI_SHAPES});
 }
-function heartBurst(){
+function heartBurst(){ // розовый залп векторных частиц (без эмодзи)
   fire({particleCount:44,spread:95,startVelocity:30,gravity:.9,ticks:160,scalar:1.25,
-        origin:{x:.5,y:.4},colors:['#ff7fa2','#e85d8a','#ffd98a','#fff4e0'],
-        shapes:heartShape?[heartShape]:['circle']});
+        origin:{x:.5,y:.4},colors:['#FF6B8B','#FF3366','#FFD700','#FFF5E4'],shapes:CONFETTI_SHAPES});
 }
 function bigSalute(){ // праздничный салют купона
   flash();
   if(!window.confetti){fallbackBurst(110,true);return;}
   fire({particleCount:95,spread:105,startVelocity:40,gravity:.9,ticks:190,scalar:1.05,
-        origin:{x:.5,y:.42},colors:PARTY_COLORS,shapes:shapesMix});
+        origin:{x:.5,y:.42},colors:CONFETTI_COLORS,shapes:CONFETTI_SHAPES});
   const end=Date.now()+1500;
   (function frame(){
-    fire({particleCount:5,angle:60,spread:58,startVelocity:46,origin:{x:0,y:.78},colors:PARTY_COLORS,shapes:shapesMix,ticks:170});
-    fire({particleCount:5,angle:120,spread:58,startVelocity:46,origin:{x:1,y:.78},colors:PARTY_COLORS,shapes:shapesMix,ticks:170});
+    fire({particleCount:5,angle:60,spread:58,startVelocity:46,origin:{x:0,y:.78},colors:CONFETTI_COLORS,shapes:CONFETTI_SHAPES,ticks:170});
+    fire({particleCount:5,angle:120,spread:58,startVelocity:46,origin:{x:1,y:.78},colors:CONFETTI_COLORS,shapes:CONFETTI_SHAPES,ticks:170});
     if(Date.now()<end)requestAnimationFrame(frame);
   })();
   setTimeout(()=>fire({particleCount:36,spread:130,startVelocity:24,gravity:.8,ticks:180,scalar:1.7,
-        origin:{x:.5,y:.34},colors:['#ff7fa2','#ffd98a','#e85d8a'],shapes:heartShape?[heartShape]:['circle']}),380);
+        origin:{x:.5,y:.34},colors:['#FF6B8B','#FFD700','#FF3366'],shapes:CONFETTI_SHAPES}),380);
 }
 
 /* ---- ФИНАЛЬНЫЙ МНОГОЗАЛПОВЫЙ САЛЮТ: ~4.5 секунды, волны с трёх сторон ---- */
@@ -1051,8 +1043,7 @@ function grandSalute(){
     [0,420,860,1320,1800,2300,2850,3400,4000,4500].forEach(d=>later(d,()=>fallbackBurst(64,true)));
     return;
   }
-  const shapes=finaleShapes();
-  const starRain=starShape?[starShape,starShape,'circle']:['circle','square'];
+  const shapes=CONFETTI_SHAPES;
   const volley=(colors,count,spread)=>{
     fire({particleCount:count,angle:60,spread,startVelocity:52,origin:{x:0,y:.74},colors,shapes,scalar:1.1,ticks:220,gravity:.85});
     fire({particleCount:count,angle:120,spread,startVelocity:52,origin:{x:1,y:.74},colors,shapes,scalar:1.1,ticks:220,gravity:.85});
@@ -1064,11 +1055,11 @@ function grandSalute(){
   later(2100,()=>volley(FINALE_GOLD.concat(FINALE_RED),42,74));
   later(2850,()=>volley(FINALE_WHITE.concat(FINALE_GOLD),42,78));
   later(3550,()=>volley(FINALE_RED.concat(FINALE_WHITE),44,82));
-  later(4300,()=>{                      // кульминация + дождь из звёздочек
+  later(4300,()=>{                      // кульминация + медленный дождь из золотых частиц
     fire({particleCount:120,spread:150,startVelocity:44,origin:{x:.5,y:.44},
           colors:FINALE_GOLD.concat(FINALE_WHITE,FINALE_RED),shapes,scalar:1.25,ticks:260,gravity:.78});
     fire({particleCount:54,spread:170,startVelocity:10,gravity:.5,decay:.95,origin:{x:.5,y:-.05},
-          colors:FINALE_GOLD.concat(FINALE_WHITE),shapes:starRain,scalar:1.6,ticks:300});
+          colors:FINALE_GOLD.concat(FINALE_WHITE),shapes,scalar:1.6,ticks:300});
   });
   /* непрерывные боковые струи все 4.5 секунды (с троттлингом ради FPS) */
   const end=performance.now()+4500;let lastEmit=0;
@@ -1614,7 +1605,7 @@ function commit(dir){ // dir: +1 следующая, -1 предыдущая
     void swapWrap.offsetWidth;
     setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
       `transform ${ENTER_MS}ms cubic-bezier(.18,1.15,.3,1),opacity 320ms ease-out`);
-    smallBurst(); // золотые искры и сердечки при каждом переключении
+    smallBurst(); // золотые искры при каждом переключении
 
     if(data.fresh&&data.type==='coupon'){
       bigSalute();
@@ -1840,7 +1831,7 @@ function openCapsule(){
 
   flash();
   fire({particleCount:70,spread:100,startVelocity:36,gravity:.85,ticks:180,scalar:1,
-        origin:{x:.5,y:.42},colors:PARTY_COLORS,shapes:shapesMix});
+        origin:{x:.5,y:.42},colors:CONFETTI_COLORS,shapes:CONFETTI_SHAPES});
 
   startScreen.classList.add('leaving');
   startScreen.setAttribute('aria-hidden','true');
