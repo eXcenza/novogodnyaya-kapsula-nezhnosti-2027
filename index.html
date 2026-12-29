@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#241236">
+<meta name="description" content="Новогодняя капсула нежности — 35 причин, 5 купонов и золотой финал под куранты.">
+<title>Новогодняя капсула нежности ✨</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+
+<!-- Шрифты: элегантный Cormorant Garamond (заголовки) + мягкий Montserrat (текст) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ПАЛИТРА «Новогодняя капсула нежности»
+   сливово-бордовая ночь → глубокий синий, золото свечей,
+   розовый румянец, кремовый снег и лунный лёд
+   ============================================================ */
+:root{
+  --bg-1:#33102a;            /* бордово-сливовый верх */
+  --bg-2:#241238;            /* сливовое сердце ночи */
+  --bg-3:#0d1530;            /* глубокий ночной синий */
+  --plum-deep:#1a0c26;
+  --gold:#f6c667;
+  --gold-bright:#ffd98a;
+  --amber:#f0a848;
+  --rose:#ff7fa2;
+  --rose-deep:#e85d8a;
+  --cream:#fff4e0;
+  --ice:#9db8e8;
+  --mint:#9fe0b0;            /* мягкий success */
+  --danger:#ff6b7a;
+  --info:#8fb7ff;
+  --ink:#f9efdf;
+  --muted:rgba(249,239,223,.66);
+  --glass-border:rgba(255,215,160,.30);
+  --shadow-deep:0 26px 64px -18px rgba(6,3,18,.78);
+  --font-serif:"Cormorant Garamond",Georgia,serif;
+  --font-sans:"Montserrat",system-ui,sans-serif;
+}
+
+@property --ringA { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100svh;
+  font-family:var(--font-sans);
+  color:var(--ink);
+  background:linear-gradient(163deg,var(--bg-1) 0%,#3a1330 22%,var(--bg-2) 48%,#161a3d 74%,var(--bg-3) 92%,#0a1026 100%);
+  background-attachment:fixed;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) var(--plum-deep);
+}
+/* розовый и лунный отсветы по углам — глубина сцены */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vmax 46vmax at 12% 108%,rgba(255,110,150,.10),transparent 62%),
+    radial-gradient(52vmax 40vmax at 96% -6%,rgba(120,150,255,.10),transparent 60%);
+}
+::selection{background:rgba(246,198,103,.35);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* фирменный скроллбар в палитре капсулы */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--plum-deep)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--rose-deep));border-radius:8px;border:2px solid var(--plum-deep)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold-bright),var(--rose))}
+
+/* ---------- слои атмосферы ---------- */
+#glow{
+  position:fixed;left:50%;top:46%;z-index:1;width:96vmin;height:96vmin;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,196,120,.17) 0%,rgba(255,170,110,.07) 38%,transparent 66%);
+  animation:breathe 9s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.82;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+#bg{position:fixed;inset:0;z-index:2;pointer-events:none}
+#grain{
+  position:fixed;inset:-40px;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+#vignette{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(8,4,18,.52) 100%);
+}
+#flash{
+  position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 44%,rgba(255,216,140,.55),rgba(255,150,120,.16) 42%,transparent 70%);
+}
+#flash.go{animation:flashA .85s ease-out}
+@keyframes flashA{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+/* ---------- верхняя панель ---------- */
+#brand{
+  position:fixed;z-index:60;left:18px;top:calc(14px + env(safe-area-inset-top));
+  font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:17px;
+  color:var(--gold-bright);opacity:.85;letter-spacing:.4px;pointer-events:none;
+  text-shadow:0 0 18px rgba(246,198,103,.4);
+  transition:opacity .35s ease,transform .35s ease;
+}
+
+/* УМНЫЙ АУДИО-ДОК
+   В покое — только компактный стеклянный кружок с иконкой динамика.
+   ПК: раскрывается в капсулу при наведении (и при фокусе с клавиатуры).
+   Сенсор: раскрывается по тапу, сворачивается через 3 c после ползунка
+   или по тапу вне блока. */
+#audioDock{
+  position:fixed;z-index:60;right:14px;top:calc(12px + env(safe-area-inset-top));
+  display:flex;align-items:center;padding:5px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,235,215,.12),rgba(255,150,180,.06) 55%,rgba(130,150,255,.08));
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:padding .45s cubic-bezier(.2,.9,.25,1),border-color .35s ease,box-shadow .35s ease;
+}
+#audioDock.expanded{padding:5px 14px 5px 5px;border-color:rgba(255,220,170,.5)}
+#soundBtn{
+  width:40px;height:40px;border-radius:50%;cursor:pointer;touch-action:manipulation;flex:none;
+  display:grid;place-items:center;color:var(--gold-bright);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,215,160,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+  transition:transform .2s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+#soundBtn:hover{transform:translateY(-1px);border-color:rgba(255,220,170,.55);background:rgba(255,255,255,.1)}
+#soundBtn:active{transform:scale(.94)}
+#soundBtn.playing{box-shadow:0 0 18px rgba(246,198,103,.4),inset 0 1px 0 rgba(255,255,255,.15)}
+#soundBtn svg{width:21px;height:21px;overflow:visible}
+#soundBtn .w{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;opacity:.9;transition:opacity .25s}
+#soundBtn.playing .w1{animation:waveP 1.6s ease-in-out infinite}
+#soundBtn.playing .w2{animation:waveP 1.6s ease-in-out .3s infinite}
+@keyframes waveP{0%,100%{opacity:.25}50%{opacity:1}}
+#soundBtn .mute-line{stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;opacity:0;transition:opacity .25s}
+#soundBtn.muted .w{opacity:0!important;animation:none}
+#soundBtn.muted .mute-line{opacity:1}
+#soundBtn.muted{color:rgba(249,239,223,.5)}
+
+/* сворачиваемая часть капсулы */
+.vol-wrap{
+  display:flex;align-items:center;gap:8px;
+  width:0;margin-left:0;opacity:0;overflow:hidden;pointer-events:none;
+  transform:translateX(-8px);
+  transition:width .45s cubic-bezier(.2,.9,.25,1),margin-left .45s cubic-bezier(.2,.9,.25,1),
+             opacity .3s ease,transform .45s cubic-bezier(.2,.9,.25,1);
+}
+#audioDock.expanded .vol-wrap{width:131px;margin-left:10px;opacity:1;transform:none;pointer-events:auto}
+/* ПК: раскрытие по наведению и по фокусу с клавиатуры */
+@media (hover:hover) and (pointer:fine){
+  #audioDock:hover,#audioDock:focus-within{padding:5px 14px 5px 5px;border-color:rgba(255,220,170,.5)}
+  #audioDock:hover .vol-wrap,#audioDock:focus-within .vol-wrap{width:131px;margin-left:10px;opacity:1;transform:none;pointer-events:auto}
+}
+#volValue{
+  font-size:10.5px;font-weight:600;letter-spacing:.5px;color:var(--gold-bright);
+  min-width:31px;text-align:right;font-variant-numeric:tabular-nums;transition:color .3s;
+}
+#audioDock.muted #volValue{color:rgba(249,239,223,.4)}
+#audioDock.muted #volSlider{opacity:.5}
+
+/* ползунок громкости: стеклянный трек, золотой акцент */
+#volSlider{
+  -webkit-appearance:none;appearance:none;
+  width:92px;height:26px;background:transparent;cursor:pointer;touch-action:none;flex:none;
+  --fill:10%;transition:opacity .3s;
+}
+#volSlider::-webkit-slider-runnable-track{
+  height:5px;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-bright) 0%,var(--amber) var(--fill),rgba(255,255,255,.16) var(--fill),rgba(255,255,255,.16) 100%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+#volSlider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:15px;height:15px;border-radius:50%;margin-top:-5px;
+  background:radial-gradient(circle at 35% 30%,#fff2d0,var(--gold) 55%,var(--amber));
+  border:1px solid rgba(255,240,200,.85);
+  box-shadow:0 0 10px rgba(246,198,103,.8),0 2px 6px rgba(0,0,0,.5);
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+#volSlider:hover::-webkit-slider-thumb{transform:scale(1.15)}
+#volSlider:active::-webkit-slider-thumb{transform:scale(1.28);box-shadow:0 0 18px rgba(255,217,138,1),0 2px 6px rgba(0,0,0,.5)}
+#volSlider::-moz-range-track{height:5px;border-radius:99px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+#volSlider::-moz-range-progress{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold-bright),var(--amber))}
+#volSlider::-moz-range-thumb{
+  width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff2d0,var(--gold) 55%,var(--amber));
+  border:1px solid rgba(255,240,200,.85);
+  box-shadow:0 0 10px rgba(246,198,103,.8),0 2px 6px rgba(0,0,0,.5);
+  transition:transform .15s ease;
+}
+#volSlider:hover::-moz-range-thumb{transform:scale(1.15)}
+#volSlider:active::-moz-range-thumb{transform:scale(1.28)}
+
+/* ---------- экраны ---------- */
+main{position:relative;z-index:10}
+section{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:76px 20px 40px;
+}
+
+/* ===== Экран 1: стартовая капсула ===== */
+#startScreen{gap:0;text-align:center;transition:opacity .65s ease,transform .65s ease,filter .65s ease}
+#startScreen.leaving{opacity:0;transform:scale(.955) translateY(-16px);filter:blur(9px);pointer-events:none}
+
+.hanger{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.thread{width:2px;height:82px;background:linear-gradient(to bottom,transparent,rgba(246,198,103,.75));border-radius:2px}
+.bauble-wrap{position:relative;animation:drop 1s cubic-bezier(.2,1.35,.3,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:translateY(0)}}
+.bauble{
+  position:relative;width:176px;height:176px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.38),rgba(255,255,255,.06) 26%,transparent 42%),
+    radial-gradient(circle at 50% 62%,rgba(255,190,120,.28),transparent 66%),
+    linear-gradient(160deg,rgba(255,220,190,.15),rgba(255,140,170,.11) 46%,rgba(120,140,255,.13));
+  border:1px solid rgba(255,225,180,.42);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+  box-shadow:0 32px 62px -22px rgba(0,0,0,.65),0 0 64px rgba(246,198,103,.24),
+    inset 0 -20px 34px rgba(255,170,110,.14),inset 0 2px 8px rgba(255,255,255,.35);
+}
+.bauble::before{ /* золотой колпачок */
+  content:"";position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  width:36px;height:22px;border-radius:7px 7px 4px 4px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--amber) 60%,#c9832f);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.6),0 4px 10px rgba(0,0,0,.4);
+}
+.bauble::after{ /* колечко */
+  content:"";position:absolute;top:-33px;left:50%;transform:translateX(-50%);
+  width:15px;height:15px;border-radius:50%;border:2.5px solid var(--gold);
+  box-shadow:0 0 10px rgba(246,198,103,.5);
+}
+.bauble-heart{font-size:46px;line-height:1;animation:heartBeat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,120,155,.85))}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+.bauble-year{font-size:12px;font-weight:600;letter-spacing:4px;color:var(--gold-bright);text-shadow:0 0 12px rgba(246,198,103,.6)}
+.spark{position:absolute;color:var(--gold-bright);font-size:13px;animation:twinkle 2.4s ease-in-out infinite;text-shadow:0 0 8px rgba(255,220,150,.9)}
+.spark.s1{left:22px;top:38px}.spark.s2{right:26px;top:64px;animation-delay:.7s;font-size:10px}.spark.s3{left:44px;bottom:30px;animation-delay:1.3s;font-size:9px}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.orb-hearts{position:absolute;inset:-30px;pointer-events:none}
+.orb-hearts span{position:absolute;bottom:16px;font-size:14px;color:var(--rose);opacity:0;animation:rise 6s ease-in infinite;text-shadow:0 0 10px rgba(255,127,162,.7)}
+.orb-hearts span:nth-child(1){left:-6px}
+.orb-hearts span:nth-child(2){right:-4px;animation-delay:2.8s;font-size:11px}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}18%{opacity:.8}100%{opacity:0;transform:translateY(-120px) scale(1.1) rotate(14deg)}}
+
+.eyebrow{margin-top:30px;font-size:11px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,217,138,.8);animation:fadeUp .8s ease .25s both}
+h1{
+  margin-top:12px;font-family:var(--font-serif);font-weight:700;
+  font-size:clamp(31px,8vw,47px);line-height:1.12;letter-spacing:.5px;max-width:560px;
+  color:var(--gold-bright);
+  background:linear-gradient(105deg,var(--gold-bright) 10%,var(--cream) 38%,var(--gold) 62%,var(--rose) 96%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(246,198,103,.25));
+  animation:fadeUp .8s ease .38s both;
+}
+.subtitle{margin-top:14px;max-width:370px;font-size:14.5px;font-weight:300;line-height:1.7;color:rgba(249,239,223,.8);animation:fadeUp .8s ease .52s both}
+.teaser{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px;animation:fadeUp .8s ease .64s both}
+.teaser span{
+  font-size:11px;font-weight:500;letter-spacing:.8px;padding:6px 13px;border-radius:999px;white-space:nowrap;
+  color:var(--gold-bright);background:rgba(246,198,103,.1);border:1px solid rgba(246,198,103,.3);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+#openBtn{
+  position:relative;margin-top:30px;padding:17px 38px;border:none;border-radius:999px;cursor:pointer;
+  font-family:var(--font-sans);font-size:16px;font-weight:600;letter-spacing:.4px;color:#38121f;
+  background:linear-gradient(135deg,var(--gold-bright),var(--amber) 48%,var(--rose) 130%);
+  box-shadow:0 14px 38px -10px rgba(240,168,72,.65),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .22s ease,box-shadow .3s ease,filter .3s ease;
+  animation:fadeUp .8s ease .76s both,btnPulse 2.3s ease-in-out 1.6s infinite;
+  touch-action:manipulation;
+}
+#openBtn::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid rgba(255,217,138,.7);animation:ringPulse 2.3s ease-out 1.6s infinite;pointer-events:none}
+@keyframes btnPulse{0%,100%{box-shadow:0 14px 38px -10px rgba(240,168,72,.6),inset 0 1px 0 rgba(255,255,255,.65)}50%{box-shadow:0 14px 52px -6px rgba(255,170,120,.9),inset 0 1px 0 rgba(255,255,255,.65)}}
+@keyframes ringPulse{0%{opacity:.75;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.28)}}
+#openBtn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+#openBtn:active{transform:translateY(0) scale(.97)}
+.start-note{margin-top:22px;font-size:10.5px;letter-spacing:.6px;color:rgba(249,239,223,.45);animation:fadeUp .8s ease .9s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== Экран 2: карточки ===== */
+#cardScreen{opacity:0;transform:translateY(26px);transition:opacity .7s ease .12s,transform .7s cubic-bezier(.2,.9,.25,1) .12s}
+#cardScreen.shown{opacity:1;transform:none}
+.stage{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:15px;perspective:1200px}
+
+#swapWrap{width:100%;transform-style:preserve-3d;will-change:transform,opacity}
+#tiltWrap{width:100%;transform-style:preserve-3d;will-change:transform}
+#floatWrap{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(.25deg)}50%{transform:translateY(-7px) rotate(-.25deg)}}
+
+#card{
+  position:relative;width:100%;min-height:clamp(300px,62svh,470px);
+  display:flex;flex-direction:column;
+  padding:26px 26px 20px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,235,215,.11),rgba(255,170,190,.055) 42%,rgba(140,160,255,.075));
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:var(--shadow-deep),0 0 44px rgba(246,198,103,.10),inset 0 1px 0 rgba(255,255,255,.18);
+  user-select:none;-webkit-user-select:none;cursor:grab;touch-action:pan-y;
+  transition:border-color .5s ease,box-shadow .5s ease;
+}
+#card.dragging{cursor:grabbing}
+#card.coupon{
+  border-color:rgba(255,216,130,.8);
+  box-shadow:var(--shadow-deep),0 0 58px rgba(246,198,103,.32),inset 0 0 34px rgba(246,198,103,.08),inset 0 1px 0 rgba(255,255,255,.25);
+}
+/* вращающееся золотое кольцо купона */
+#card.coupon::before{
+  content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ringA),
+    rgba(255,214,130,0) 0deg,rgba(255,228,168,.95) 55deg,rgba(255,170,120,.35) 115deg,
+    rgba(255,214,130,0) 180deg,rgba(255,228,168,.8) 255deg,rgba(255,150,160,.3) 300deg,rgba(255,214,130,0) 340deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:ringSpin 4.5s linear infinite;
+}
+@keyframes ringSpin{to{--ringA:360deg}}
+
+.sheen,.glare{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.sheen{opacity:.55;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.05) 45%,rgba(255,224,180,.11) 50%,rgba(255,255,255,.05) 55%,transparent 68%);background-size:260% 100%;animation:sheenMove 7s ease-in-out infinite}
+@keyframes sheenMove{0%{background-position:130% 0}55%{background-position:-30% 0}100%{background-position:130% 0}}
+.glare{opacity:0;background:radial-gradient(340px circle at var(--gx,50%) var(--gy,40%),rgba(255,238,204,.26),rgba(255,200,160,.07) 45%,transparent 68%)}
+
+.card-top{display:flex;justify-content:center;position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;
+  font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--gold-bright);background:rgba(246,198,103,.12);border:1px solid rgba(246,198,103,.38);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:all .4s ease;
+}
+#card.coupon .badge{background:rgba(246,198,103,.22);border-color:rgba(255,224,160,.75);box-shadow:0 0 18px rgba(246,198,103,.35);animation:badgeGlow 2s ease-in-out infinite}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 12px rgba(246,198,103,.3)}50%{box-shadow:0 0 26px rgba(246,198,103,.6)}}
+
+.card-body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:14px 0}
+.icon-wrap{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(255,205,130,.22),rgba(255,160,150,.07) 55%,transparent 72%);
+}
+#cardIcon{font-size:52px;line-height:1;filter:drop-shadow(0 6px 20px rgba(255,190,120,.55));animation:iconIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes iconIn{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.reason-text{
+  font-family:var(--font-serif);font-weight:600;font-size:clamp(20px,5.4vw,23px);line-height:1.5;
+  color:#fdf3e3;max-width:34ch;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+.card-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.8px;color:rgba(249,239,223,.5)}
+.foot-orn{color:rgba(246,198,103,.6);font-size:12px}
+
+/* купон-билет */
+.coupon-block{display:flex;flex-direction:column;align-items:center;width:100%}
+.coupon-label{font-size:10.5px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 0 14px rgba(246,198,103,.5)}
+#couponTitle{margin-top:8px;font-family:var(--font-serif);font-weight:700;font-size:clamp(26px,7vw,31px);line-height:1.15;color:var(--cream);text-shadow:0 2px 20px rgba(246,198,103,.3)}
+#couponDesc{margin-top:10px;font-size:13.5px;font-weight:300;line-height:1.65;color:rgba(249,239,223,.82);max-width:33ch}
+.ticket{position:relative;width:calc(100% + 52px);margin:18px -26px 12px;border-top:2px dashed rgba(255,214,130,.5)}
+.ticket::before,.ticket::after{
+  content:"";position:absolute;top:-10px;width:19px;height:19px;border-radius:50%;
+  background:#1c0e2b;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 1px rgba(255,214,130,.3);
+}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+.coupon-note{font-size:11px;font-weight:400;line-height:1.7;color:rgba(249,239,223,.55);max-width:34ch}
+.coupon-note b{color:var(--gold-bright);font-weight:600}
+
+#nextBtn{
+  width:100%;padding:15px;border:none;border-radius:16px;cursor:pointer;touch-action:manipulation;
+  font-family:var(--font-sans);font-size:15px;font-weight:600;letter-spacing:.3px;color:#38121f;
+  background:linear-gradient(135deg,var(--gold-bright),var(--amber) 52%,var(--rose) 135%);
+  box-shadow:0 12px 32px -10px rgba(240,168,72,.6),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .2s ease,box-shadow .3s ease,filter .3s ease;
+}
+#nextBtn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 16px 40px -10px rgba(255,175,120,.75),inset 0 1px 0 rgba(255,255,255,.6)}
+#nextBtn:active{transform:translateY(0) scale(.975)}
+
+.meta{width:100%}
+.progress-row{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:rgba(249,239,223,.55);margin-bottom:7px}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:visible;position:relative}
+#barFill{
+  height:100%;width:0%;border-radius:99px;position:relative;
+  background:linear-gradient(90deg,var(--gold),var(--rose));
+  box-shadow:0 0 12px rgba(246,198,103,.55);transition:width .55s cubic-bezier(.3,.9,.3,1);
+}
+#barFill::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 10px rgba(255,217,138,.9)}
+#couponChip{margin-top:11px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.4px;color:rgba(255,217,138,.9);text-shadow:0 0 14px rgba(246,198,103,.35);transition:opacity .3s}
+.hint{font-size:11px;color:rgba(249,239,223,.45);display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
+.hint kbd{padding:2px 8px;border-radius:6px;font-family:var(--font-sans);font-size:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(249,239,223,.7)}
+.hint .touch-hint{display:none}
+@media (hover:none){.hint .key-hint{display:none}.hint .touch-hint{display:inline}}
+
+/* стрелки-подсказки при свайпе (ПК) */
+.swipe-arrow{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:40;pointer-events:none;
+  font-family:var(--font-serif);font-size:74px;line-height:1;color:var(--gold-bright);
+  opacity:0;transition:opacity .18s ease;text-shadow:0 0 26px rgba(246,198,103,.7);
+}
+#arrowL{left:26px}#arrowR{right:26px}
+@media (max-width:620px){.swipe-arrow{display:none}}
+
+/* тост */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:70;
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:10px;max-width:min(92vw,440px);
+  padding:12px 18px;border-radius:16px;font-size:13px;font-weight:500;line-height:1.45;color:var(--ink);
+  background:rgba(30,13,34,.88);border:1px solid rgba(246,198,103,.4);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 16px 40px -12px rgba(0,0,0,.7),0 0 24px rgba(246,198,103,.12);
+  transition:opacity .35s ease,transform .35s cubic-bezier(.2,.9,.3,1.2);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast .t-icon{font-size:18px}
+#toast.tone-rose{border-color:rgba(255,127,162,.55);box-shadow:0 16px 40px -12px rgba(0,0,0,.7),0 0 24px rgba(255,127,162,.2)}
+#toast.tone-mint{border-color:rgba(159,224,176,.5)}
+
+/* ===== Финальная «Золотая открытка» (после всех 35 причин) ===== */
+body.finale-open{overflow:hidden}
+#finale{
+  position:fixed;inset:0;z-index:80;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:74px 18px 30px;overflow-y:auto;overscroll-behavior:contain;
+  perspective:1200px;
+  background:radial-gradient(circle at 50% 42%,rgba(255,196,120,.17),transparent 58%),rgba(12,6,22,.74);
+  -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);
+  opacity:0;transition:opacity .6s ease;
+  scrollbar-width:thin;scrollbar-color:var(--gold) rgba(26,12,38,.7);
+}
+#finale.shown{opacity:1}
+#finaleCard{
+  position:relative;width:min(440px,100%);margin:auto;
+  padding:30px 26px 24px;border-radius:30px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  background:linear-gradient(158deg,rgba(255,232,196,.16),rgba(255,170,150,.08) 44%,rgba(150,160,255,.09));
+  border:1px solid rgba(255,216,130,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:var(--shadow-deep),0 0 74px rgba(246,198,103,.34),inset 0 0 40px rgba(246,198,103,.09),inset 0 1px 0 rgba(255,255,255,.28);
+  transform:translateY(46px) scale(.92) rotateX(9deg);opacity:0;
+  transition:transform .85s cubic-bezier(.16,1.1,.3,1),opacity .7s ease;
+}
+#finale.shown #finaleCard{transform:none;opacity:1}
+/* сияющая золотая рамка с переливом */
+#finaleCard::before{
+  content:"";position:absolute;inset:-2px;border-radius:32px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ringA),
+    rgba(255,214,130,0) 0deg,rgba(255,240,196,1) 48deg,rgba(255,170,120,.45) 108deg,
+    rgba(255,214,130,0) 176deg,rgba(255,244,214,.95) 244deg,rgba(255,140,160,.4) 300deg,rgba(255,214,130,0) 344deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:ringSpin 6s linear infinite;
+}
+.finale-anim{animation:fadeUp .75s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--d,0s)}
+.finale-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,217,138,.85)}
+.finale-seal{
+  position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 46%),linear-gradient(150deg,var(--gold-bright),var(--amber) 58%,#d08a34);
+  box-shadow:0 14px 34px -12px rgba(240,168,72,.85),inset 0 2px 6px rgba(255,255,255,.6),0 0 0 6px rgba(246,198,103,.14);
+  animation:fadeUp .75s cubic-bezier(.2,.9,.3,1) .12s both,sealGlow 3.6s ease-in-out 1s infinite;
+}
+.finale-seal span{filter:drop-shadow(0 3px 6px rgba(90,40,10,.45))}
+@keyframes sealGlow{
+  0%,100%{box-shadow:0 14px 34px -12px rgba(240,168,72,.8),inset 0 2px 6px rgba(255,255,255,.6),0 0 0 6px rgba(246,198,103,.14)}
+  50%{box-shadow:0 14px 44px -10px rgba(255,200,130,1),inset 0 2px 6px rgba(255,255,255,.6),0 0 0 12px rgba(246,198,103,.1)}
+}
+#finaleTitle{
+  font-family:var(--font-serif);font-weight:700;font-size:clamp(27px,7vw,38px);line-height:1.14;max-width:22ch;
+  background:linear-gradient(100deg,var(--gold-bright) 8%,#fff8e6 26%,var(--gold) 48%,#ffb9c8 70%,var(--gold-bright) 92%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(246,198,103,.3));
+  animation:fadeUp .75s cubic-bezier(.2,.9,.3,1) .2s both,goldFlow 7s linear infinite;
+}
+@keyframes goldFlow{0%{background-position:0% 0}100%{background-position:220% 0}}
+.finale-text{font-size:14px;font-weight:300;line-height:1.8;color:rgba(255,246,232,.9);max-width:40ch}
+.finale-stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.finale-stats span{
+  font-size:10.5px;font-weight:600;letter-spacing:.9px;padding:6px 12px;border-radius:999px;
+  color:var(--gold-bright);background:rgba(246,198,103,.13);border:1px solid rgba(246,198,103,.34);
+}
+.finale-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:2px}
+#saluteAgainBtn,#restartBtn{
+  width:100%;padding:14px 16px;border-radius:16px;cursor:pointer;touch-action:manipulation;
+  font-family:var(--font-sans);font-size:14.5px;font-weight:600;letter-spacing:.3px;
+  transition:transform .2s ease,box-shadow .3s ease,filter .3s ease,background .3s ease;
+}
+#saluteAgainBtn{
+  border:none;color:#38121f;
+  background:linear-gradient(135deg,var(--gold-bright),var(--amber) 50%,var(--rose) 135%);
+  box-shadow:0 12px 32px -10px rgba(240,168,72,.65),inset 0 1px 0 rgba(255,255,255,.6);
+}
+#saluteAgainBtn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#saluteAgainBtn:active{transform:scale(.975)}
+#saluteAgainBtn.pop{animation:popA .45s cubic-bezier(.3,1.4,.4,1)}
+@keyframes popA{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+#restartBtn{
+  color:var(--gold-bright);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,216,130,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+#restartBtn:hover{transform:translateY(-2px);background:rgba(246,198,103,.14);border-color:rgba(255,228,168,.8)}
+#restartBtn:active{transform:scale(.975)}
+.finale-note{font-size:10.5px;letter-spacing:.7px;color:rgba(249,239,223,.5)}
+
+/* компактные экраны */
+@media (max-width:480px){
+  #volSlider{width:64px}
+  #audioDock{right:10px}
+  #audioDock.expanded .vol-wrap{width:103px}
+  #brand{font-size:14px;left:14px}
+  /* чтобы раскрытая капсула никогда не пересекалась с подписью слева */
+  body.dock-open #brand{opacity:0;transform:translateX(-8px)}
+  #finale{padding:66px 14px 24px}
+  #finaleCard{padding:26px 20px 20px;gap:12px}
+}
+@media (max-width:400px){
+  .teaser{gap:6px}
+  .teaser span{font-size:10px;padding:5px 10px;letter-spacing:.4px}
+}
+@media (max-width:360px){
+  #volValue{display:none}
+  #audioDock.expanded .vol-wrap{width:64px}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:480px){
+  #audioDock:hover .vol-wrap,#audioDock:focus-within .vol-wrap{width:103px}
+}
+@media (max-height:720px){
+  .thread{height:48px}
+  .bauble{width:150px;height:150px}
+  .bauble-heart{font-size:38px}
+  .eyebrow{margin-top:20px}
+  .subtitle{margin-top:10px}
+  .teaser{margin-top:14px}
+  #openBtn{margin-top:20px;padding:15px 32px}
+  .start-note{margin-top:14px}
+  section{padding-top:66px}
+  .finale-seal{width:76px;height:76px;font-size:33px}
+  .finale-text{font-size:13.2px;line-height:1.72}
+}
+@media (max-height:600px){
+  .thread{height:26px}
+  .bauble{width:124px;height:124px}
+  .bauble-heart{font-size:32px}
+  h1{font-size:28px}
+  .teaser,.start-note,.hint{display:none}
+  #card{min-height:280px}
+  .icon-wrap{width:76px;height:76px}
+  #cardIcon{font-size:42px}
+  .finale-seal{width:60px;height:60px;font-size:27px}
+  .finale-stats,.finale-note{display:none}
+  #finaleTitle{font-size:24px}
+  .finale-text{font-size:12.6px;line-height:1.66}
+}
+@media (prefers-reduced-motion:reduce){
+  .hanger,#floatWrap,.sheen,#glow,.bauble-heart,#openBtn,#openBtn::after,.spark,.orb-hearts span,#card.coupon::before,#card.coupon .badge,#soundBtn .w,
+  .finale-anim,.finale-seal,#finaleTitle,#finaleCard::before,#saluteAgainBtn.pop{animation:none!important}
+  #finaleCard{transform:none!important;transition:opacity .4s ease!important}
+}
+noscript{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg-2);color:var(--cream);font-size:16px;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<div id="brand">❄ капсула нежности</div>
+
+<!-- Аудио-док: в покое — круглая кнопка; раскрывается в капсулу с ползунком (старт 10%) -->
+<div id="audioDock">
+  <button id="soundBtn" type="button" aria-pressed="true" aria-expanded="false" aria-controls="volWrap" title="Громкость и звук" aria-label="Громкость и звук">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.2v5.6h3.6l5 4.1V5.1l-5 4.1H4z" fill="currentColor"/>
+      <path class="w w1" d="M15.8 9.6c1.3 1.4 1.3 3.4 0 4.8"/>
+      <path class="w w2" d="M18.4 7.2c2.4 2.7 2.4 6.9 0 9.6"/>
+      <line class="mute-line" x1="4.5" y1="4.5" x2="20" y2="20"/>
+    </svg>
+  </button>
+  <div class="vol-wrap" id="volWrap">
+    <input id="volSlider" type="range" min="0" max="100" step="1" value="10" aria-label="Громкость музыки">
+    <span id="volValue">10%</span>
+  </div>
+</div>
+
+<main>
+  <!-- ===== Экран 1: стартовая капсула ===== -->
+  <section id="startScreen">
+    <div class="hanger" aria-hidden="true">
+      <div class="thread"></div>
+      <div class="bauble-wrap">
+        <div class="bauble">
+          <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+          <span class="bauble-heart">❤️</span>
+          <span class="bauble-year" id="yearMedal">2027</span>
+        </div>
+        <div class="orb-hearts"><span>♥</span><span>♥</span></div>
+      </div>
+    </div>
+    <p class="eyebrow">✦ для самой любимой ✦</p>
+    <h1>Новогодняя капсула нежности</h1>
+    <p class="subtitle">Нажми, чтобы открыть всё, что я собрал для тебя за наше время вместе</p>
+    <div class="teaser">
+      <span>19.06 — знакомство</span><span>07.09 — мы вместе</span><span>∞ нежности</span>
+    </div>
+    <button id="openBtn" type="button">Открыть капсулу ✨</button>
+    <p class="start-note">при открытии зазвучит тихая мелодия · громкость — в кнопке сверху справа</p>
+  </section>
+
+  <!-- ===== Экран 2: интерактивные карточки ===== -->
+  <section id="cardScreen" hidden aria-hidden="true">
+    <div class="stage" id="stage">
+      <div id="swapWrap">
+        <div id="tiltWrap">
+          <div id="floatWrap">
+            <article id="card" aria-live="polite">
+              <div class="sheen" aria-hidden="true"></div>
+              <div class="glare" id="glare" aria-hidden="true"></div>
+              <div class="card-top"><span class="badge" id="badge">Воспоминание и причина #1</span></div>
+              <div class="card-body">
+                <div class="icon-wrap"><span id="cardIcon">💛</span></div>
+                <p class="reason-text" id="reasonText"></p>
+                <div class="coupon-block" id="couponBlock" hidden>
+                  <div class="coupon-label">✦ Новогодний купон на желание ✦</div>
+                  <h2 id="couponTitle"></h2>
+                  <p id="couponDesc"></p>
+                  <div class="ticket" aria-hidden="true"></div>
+                  <p class="coupon-note" id="couponNote"></p>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span id="footLeft"></span><span class="foot-orn">❄</span><span id="footRight"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <button id="nextBtn" type="button">Следующая карточка ❤️</button>
+      <div class="meta">
+        <div class="progress-row"><span>круг нежности</span><span id="progLabel">0 / 35</span></div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div id="couponChip">✨ купон через 10 карточек</div>
+      </div>
+      <p class="hint">
+        <span class="key-hint"><kbd>пробел</kbd> или <kbd>→</kbd> — следующая · <kbd>←</kbd> — назад · потяни карточку мышью</span>
+        <span class="touch-hint">листай свайпом ← → или кнопкой · наклони телефон — карточка оживёт</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Финальная «Золотая открытка»: открывается после всех 35 причин ===== -->
+<div id="finale" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" aria-hidden="true" hidden>
+  <article id="finaleCard">
+    <div class="sheen" aria-hidden="true"></div>
+    <span class="finale-eyebrow finale-anim" style="--d:.05s">✦ куранты пробили ✦</span>
+    <div class="finale-seal" aria-hidden="true"><span>🥂</span></div>
+    <h2 id="finaleTitle">С Новым 2027 годом, моя любимая ✨</h2>
+    <p class="finale-text finale-anim" style="--d:.3s">Ты открыла все 35 причин, но на самом деле их гораздо больше — просто ни один сайт не вместит всё, за что я тебя люблю. Спасибо тебе за эти месяцы, за то, что с 7 сентября ты рядом, за твоё тепло, честность и за то, что ты есть в моей жизни. Пусть наш 2027-й будет полон счастливых моментов вдвоём!</p>
+    <div class="finale-stats finale-anim" style="--d:.4s">
+      <span id="finaleReasons">35 причин</span><span id="finaleCoupons">3 купона</span><span>∞ нежности</span>
+    </div>
+    <div class="finale-actions finale-anim" style="--d:.5s">
+      <button id="saluteAgainBtn" type="button">Запустить салют ещё раз 🎆</button>
+      <button id="restartBtn" type="button">Пройти капсулу заново 🔄</button>
+    </div>
+    <p class="finale-note finale-anim" style="--d:.6s">загадывай желание — я помогу его исполнить</p>
+  </article>
+</div>
+
+<div class="swipe-arrow" id="arrowL" aria-hidden="true">‹</div>
+<div class="swipe-arrow" id="arrowR" aria-hidden="true">›</div>
+<div id="toast" role="status" aria-live="polite"><span class="t-icon" id="toastIcon">✨</span><span id="toastText"></span></div>
+
+<noscript>Для этой капсулы нужно включить JavaScript — вся магия живёт там ❤️</noscript>
+
+<!-- Конфетти через CDN (если сеть недоступна — сработает встроенный запасной салют на canvas) -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+"use strict";
+/* ================================================================
+   «НОВОГОДНЯЯ КАПСУЛА НЕЖНОСТИ» — вся логика в одном файле
+   ================================================================ */
+
+/* ✏️ НАСТРОЙКИ: год на медали шара и в сроке действия купонов */
+const CONFIG = { year: 2027 };
+
+/* ================================================================
+   ✏️✏️✏️ ЛИЧНЫЕ ПРИЧИНЫ — САМОЕ ВАЖНОЕ МЕСТО ДЛЯ ТВОИХ ПРАВОК ✏️✏️✏️
+   Здесь 35 причин «почему я тебя люблю», написанные под НАШ контекст:
+   нам по 20, живём раздельно (каждый со своими родителями), она
+   избирательна и скептична к людям — и тем ценнее, что выбрала меня.
+   Тон: без детей, семейного быта, совместных утр, душа, созвонов и
+   телефона, споров о фильмах, упоминаний парней и ванильных штампов
+   «люблю весь мир». Только: её характер, острый ум, честность, юмор,
+   настоящая (не милая для всех), наши вечерние переписки, сообщения
+   и мемы, прогулки, поездки, кино вдвоём, молчание вдвоём, свои шутки
+   и то, как я скучаю, когда мы разъезжаемся по домам, и жду встречи.
+   Меняй любую строку t:'...' на вашу личную фразу или локальный мем,
+   подбирай эмодзи e:'...'. Можно добавлять/удалять строки — счётчик,
+   прогресс и купоны подстроятся сами (купон = каждая 10-я карточка).
+   ================================================================ */
+const reasons = [
+  { e:'🗝️', t:'За то, что из всего этого мира ты впустила в своё личное пространство именно меня. Я знаю, как редко ты это делаешь, — и ценю это больше всего на свете.' }, // 1
+  { e:'🛡️', t:'За то, что ты не раздаёшь доверие всем подряд. То, что оно досталось мне, — моя самая тихая и самая большая гордость.' },                                  // 2
+  { e:'😏', t:'За твой острый ум: ты считываешь людей и ситуации быстрее всех, и рядом с тобой невозможно скучать.' },                                                    // 3
+  { e:'🎯', t:'За твою честность без сахара и фильтров. Ты говоришь как есть — и это дороже любых красивых слов.' },                                                      // 4
+  { e:'🎭', t:'За то, что ты не притворяешься милой для всех подряд. Твоя настоящая версия — только для своих, и я счастлив быть в этом списке.' },                        // 5
+  { e:'😹', t:'За твой юмор: сухой, точный, местами беспощадный. Никто не смешит меня так, как ты.' },                                                                    // 6
+  { e:'🌙', t:'За наши вечерние переписки перед сном, после которых всегда тепло на душе.' },                                                                             // 7
+  { e:'🎧', t:'За твои голосовые сообщения — переслушиваю их, как любимые треки, и улыбаюсь как дурак.' },                                                                // 8
+  { e:'💬', t:'За наши переписки: даже пара твоих сообщений посреди дня мгновенно поднимает мне настроение.' },                                                           // 9
+  { e:'🌃', t:'За наши прогулки без маршрута и цели: с тобой даже знакомые до дыр улицы становятся интересными.' },                                                       // 10
+  { e:'🚗', t:'За наши поездки: дорога, музыка и твои комментарии — лучше любого навигатора и любого плейлиста.' },                                                       // 11
+  { e:'🤫', t:'За то, что с тобой можно просто молчать вдвоём. Никакой неловкости — только спокойствие.' },                                                               // 12
+  { e:'🤣', t:'За наши шутки, которые больше никто не понимает: один взгляд — и мы уже ржём, а окружающие ничего не выкупают.' },                                          // 13
+  { e:'🏠', t:'За то, как тяжело каждый раз разъезжаться по домам. Я начинаю скучать ещё до того, как ты доедешь.' },                                                     // 14
+  { e:'⏳', t:'За то, что я считаю дни до следующей встречи — и каждая минута ожидания того стоит.' },                                                                    // 15
+  { e:'🧊', t:'За твою броню для всего мира и за то, что со мной ты её снимаешь. Эту версию тебя я берегу больше всего.' },                                               // 16
+  { e:'🔥', t:'За твой характер: ты не «удобная» и не простая — ты настоящая. Мне не нужна удобная, мне нужна ты.' },                                                     // 17
+  { e:'🥶', t:'За твои вечно холодные руки на прогулках, которые ты прячешь в мои карманы. Грею без лимита и без жалоб.' },                                               // 18
+  { e:'🤍', t:'За то, что с тобой можно быть собой на сто процентов — без масок, лишних слов и притворства.' },                                                           // 19
+  { e:'😊', t:'За твою улыбку — стоит тебе улыбнуться, и любое моё плохое настроение мгновенно исчезает.' },                                                              // 20
+  { e:'💬', t:'За твои мемы в три часа ночи. Я-то знаю: это не просто мем, это твоё «я о тебе думаю».' },                                                                 // 21
+  { e:'👀', t:'За твои глаза: в них столько ума и иронии, что я каждый раз забываю, что хотел сказать.' },                                                                // 22
+  { e:'😊', t:'За твою улыбку — ту, редкую, настоящую, не для камеры. Когда она появляется из-за меня, я чувствую себя чемпионом.' },                                     // 23
+  { e:'🫶', t:'За то, как ты берёшь меня за руку на людях — будто говоришь всему миру: «этот — мой, остальные могут идти».' },                                            // 24
+  { e:'🌪️', t:'За то, что ты видишь фальшь за километр. Рядом с тобой я разучился притворяться даже по мелочам — и это свобода.' },                                       // 25
+  { e:'🌌', t:'За то, что нам не нужна «программа» на вечер: можем просто сидеть рядом, каждый в своём деле, — и вечер уже удался.' },                                    // 26
+  { e:'🎬', t:'За то, что с тобой интересно смотреть абсолютно что угодно — даже если фильм выбираешь ты, главное, что мы смотрим его вместе.' },                         // 27
+  { e:'🧭', t:'За то, что ты умеешь говорить «нет» — людям, планам, ерунде. Рядом с тобой я тоже учусь беречь своё время.' },                                             // 28
+  { e:'🌧️', t:'За то, что даже дождь, отменённые планы и закрытые кафе не портят вечер, если ты рядом.' },                                                                // 29
+  { e:'📲', t:'За твоё «напиши, как доедешь» — и за то, что тебе правда не всё равно, что со мной.' },                                                                    // 30
+  { e:'🧩', t:'За то, что ты замечаешь во мне то, чего не видит никто: настроение по одному сообщению, усталость по короткому «всё нормально».' },                        // 31
+  { e:'🌟', t:'За то, что ты веришь в меня без громких слов — просто тем, что ты рядом. И у меня почему-то всё начинает получаться.' },                                   // 32
+  { e:'✨', t:'За то, что рядом с тобой даже самый обычный день становится особенным. Просто быть вдвоём — уже лучшее событие.' },                                        // 33
+  { e:'❤️‍🔥', t:'За то, что ты выбираешь меня не потому что «так надо», а потому что хочешь. И я выбираю тебя так же осознанно.' },                                        // 34
+  { e:'❤️', t:'За то, что ты просто есть. Из всех людей на этой планете — именно ты. И больше мне никто не нужен.' }                                                      // 35
+];
+
+/* ================================================================
+   ✏️✏️✏️ РОМАНТИЧЕСКИЕ КУПОНЫ — РЕАЛЬНЫЕ ОБЕЩАНИЯ, БЕЗ «ПОДСТАВ» ✏️✏️✏️
+   Каждый купон выпадает на каждую 10-ю открытую карточку.
+   Это честные, выполнимые обещания: свидание под ключ, доставка
+   вкусняшек, кино с полным обеспечением, личный водитель и день
+   без её забот. Активация: скриншот + крепкие объятия.
+   title — название, desc — описание, e — эмодзи. Меняй под себя!
+   ================================================================ */
+const coupons = [
+  { e:'🌹', title:'Идеальное свидание „под ключ“',      desc:'Тебе вообще не нужно ни о чём думать и ничего выбирать. Я сам всё придумаю, организую и отвезу/провожу тебя от начала и до конца.' },        // 1
+  { e:'🍩', title:'Доставка любимых вкусняшек',         desc:'Привезу твою любимую еду, кофе или сладкое прямо к тебе, когда захочешь перекусить или поднять настроение.' },                              // 2
+  { e:'🍿', title:'Вечер кино с полным обеспечением',   desc:'Смотрим любой фильм или сериал, а всю еду, напитки и вкусняшки к экрану полностью беру на себя я.' },                                      // 3
+  { e:'🚕', title:'Такси „Личный водитель“',            desc:'Приеду за тобой в любое свободное время, чтобы отвезти куда нужно или просто покататься/погулять и побыть рядом.' },                        // 4
+  { e:'🛠️', title:'День без твоих забот',               desc:'Возьму на себя любое твоё мелкое дело, поручение или проблему, которую тебе лень решать самой.' }                                         // 5
+];
+
+/* ---------------- утилиты ---------------- */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const rand = (a,b)=>a+Math.random()*(b-a);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVERABLE = matchMedia('(hover:hover) and (pointer:fine)'); // ПК с мышью
+
+/* Умный рандом: тасование Фишера — Йетса.
+   Колода перемешивается и проходится до конца без повторов,
+   затем перемешивается заново — новый круг. */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function plural(n, forms){ // [1 карточку, 2 карточки, 5 карточек]
+  const m10=n%10, m100=n%100;
+  if(m10===1 && m100!==11) return forms[0];
+  if(m10>=2 && m10<=4 && (m100<12||m100>14)) return forms[1];
+  return forms[2];
+}
+
+/* ---------------- состояние ---------------- */
+const state = {
+  opened:false,
+  openedCount:0,                 // всего открыто карточек (бейдж #N)
+  reasonDeck:shuffle(reasons.map((_,i)=>i)), reasonPos:0, cycle:1, reasonsEverShown:0,
+  couponDeck:shuffle(coupons.map((_,i)=>i)), couponPos:0, couponsDrawn:0,
+  history:[], histPos:-1,
+  busy:false, queued:0,
+  celebrateCycle:false, couponDeckRefreshed:false,
+  coachShown:false, starToastShown:false, lastBackToast:0,
+  finaleActive:false, finaleShown:false,   // финальная золотая открытка
+  saluteGen:0, saluteTimers:[]             // управление волнами салюта
+};
+
+/* ---------------- DOM ---------------- */
+const cv=$('bg'), cx=cv.getContext('2d');
+const startScreen=$('startScreen'), cardScreen=$('cardScreen'), openBtn=$('openBtn');
+const swapWrap=$('swapWrap'), tiltWrap=$('tiltWrap'), card=$('card'), glare=$('glare');
+const badge=$('badge'), cardIcon=$('cardIcon'), reasonText=$('reasonText');
+const couponBlock=$('couponBlock'), couponTitle=$('couponTitle'), couponDesc=$('couponDesc'), couponNote=$('couponNote');
+const footLeft=$('footLeft'), footRight=$('footRight');
+const nextBtn=$('nextBtn'), progLabel=$('progLabel'), barFill=$('barFill'), couponChip=$('couponChip');
+const audioDock=$('audioDock'), soundBtn=$('soundBtn'), volSlider=$('volSlider'), volValue=$('volValue');
+const toastEl=$('toast'), toastIcon=$('toastIcon'), toastText=$('toastText');
+const arrowL=$('arrowL'), arrowR=$('arrowR'), flashEl=$('flash');
+const finale=$('finale'), finaleReasons=$('finaleReasons'), finaleCoupons=$('finaleCoupons');
+const saluteAgainBtn=$('saluteAgainBtn'), restartBtn=$('restartBtn');
+$('yearMedal').textContent = CONFIG.year;
+
+/* ================================================================
+   ФОНОВЫЙ CANVAS: снег с глубиной, золотое боке, звёзды,
+   падающие звёзды и запасные частицы конфетти
+   ================================================================ */
+let W=0,H=0,DPR=1;
+const flakes=[], bokehs=[], stars=[], parts=[];
+let shoot=null, nextShootAt=performance.now()+9000;
+
+function makeSprite(size, stops){
+  const c=document.createElement('canvas'); c.width=c.height=size;
+  const g=c.getContext('2d');
+  const grad=g.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  stops.forEach(([o,col])=>grad.addColorStop(o,col));
+  g.fillStyle=grad; g.fillRect(0,0,size,size);
+  return c;
+}
+const snowSprites=[
+  makeSprite(64,[[0,'rgba(255,250,240,1)'],[.4,'rgba(255,250,240,.9)'],[1,'rgba(255,250,240,0)']]),   // дальний мягкий
+  makeSprite(64,[[0,'rgba(255,252,246,1)'],[.6,'rgba(255,252,246,.95)'],[1,'rgba(255,252,246,0)']]), // средний
+  makeSprite(64,[[0,'rgba(255,255,255,1)'],[.78,'rgba(255,255,255,.98)'],[1,'rgba(255,255,255,0)']]) // ближний чёткий
+];
+const bokehSprites={
+  gold: makeSprite(256,[[0,'rgba(255,214,140,.95)'],[.35,'rgba(255,196,110,.5)'],[1,'rgba(255,190,100,0)']]),
+  rose: makeSprite(256,[[0,'rgba(255,150,175,.9)'],[.35,'rgba(255,130,160,.45)'],[1,'rgba(255,120,150,0)']]),
+  ice:  makeSprite(256,[[0,'rgba(160,195,255,.85)'],[.35,'rgba(140,175,255,.4)'],[1,'rgba(130,165,255,0)']])
+};
+const sparkSprite = makeSprite(64,[[0,'rgba(255,240,200,1)'],[.3,'rgba(255,210,130,.85)'],[1,'rgba(255,190,100,0)']]);
+
+function seedScene(){
+  flakes.length=0; bokehs.length=0; stars.length=0;
+  const area=W*H;
+  const flakeCount = RM ? 46 : clamp(Math.round(area/10500),60,210);
+  for(let i=0;i<flakeCount;i++){
+    const depth=Math.random();                       // 0 далеко → 1 близко
+    const r = depth<.45 ? rand(.7,1.5) : depth<.8 ? rand(1.5,2.4) : rand(2.4,3.6);
+    flakes.push({
+      x:rand(0,W), y:rand(0,H), r,
+      sp:(0.25+depth*0.95)*(RM?0.4:1),
+      swayF:rand(.4,1.3), swayA:rand(.15,.6)+depth*.3, ph:rand(0,Math.PI*2),
+      alpha:.3+depth*.6, layer: depth<.45?0:depth<.8?1:2
+    });
+  }
+  const bokehCount = clamp(Math.round(area/90000),9,17);
+  for(let i=0;i<bokehCount;i++){
+    const roll=Math.random();
+    bokehs.push({
+      x:rand(0,W), y:rand(H*.12,H*.98), r:rand(22,86),
+      base:rand(.05,.15), sp:rand(.25,.7), ph:rand(0,Math.PI*2), drift:rand(0,Math.PI*2),
+      sprite: roll<.68?bokehSprites.gold : roll<.87?bokehSprites.rose : bokehSprites.ice
+    });
+  }
+  const starCount = clamp(Math.round(area/26000),30,80);
+  for(let i=0;i<starCount;i++){
+    stars.push({x:rand(0,W), y:rand(0,H*.62), s:rand(.6,1.7), sp:rand(.4,1.4), ph:rand(0,Math.PI*2)});
+  }
+}
+function resize(){
+  W=innerWidth; H=innerHeight;
+  DPR=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  seedScene();
+}
+let resizeTimer=0;
+addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,120);});
+resize();
+
+/* запасной салют, если CDN конфетти недоступен */
+function fallbackBurst(count, big){
+  const cols=['#ffd98a','#f6c667','#ff7fa2','#fff4e0','#f0a848'];
+  const ox=W/2, oy=H*(big?.4:.38);
+  for(let i=0;i<count;i++){
+    const a=rand(-Math.PI*.85,-Math.PI*.15), v=rand(.18,big?.62:.42);
+    parts.push({
+      x:ox+rand(-30,30), y:oy+rand(-14,14),
+      vx:Math.cos(a)*v, vy:Math.sin(a)*v,
+      life:rand(900,1500), max:1500,
+      heart:Math.random()<.3, size:rand(9,17),
+      rot:rand(0,Math.PI*2), vr:rand(-.006,.006),
+      col:cols[Math.floor(Math.random()*cols.length)]
+    });
+  }
+}
+
+/* ---------------- 3D-наклон и блик ---------------- */
+let tRX=0,tRY=0,cRX=0,cRY=0;
+let gTX=50,gTY=40,gTO=0,gX=50,gY=40,gO=0;
+let lastPointer=0, dragging=false;
+
+/* ---------------- главный цикл отрисовки ---------------- */
+let lastT=performance.now();
+function loop(t){
+  const dt=Math.min(50,t-lastT); lastT=t;
+  cx.clearRect(0,0,W,H);
+  const wind=Math.sin(t*.00013)*.25;
+
+  /* звёзды */
+  cx.fillStyle='#fff4e0';
+  for(const s of stars){
+    cx.globalAlpha=.18+.5*Math.abs(Math.sin(t*.001*s.sp+s.ph));
+    cx.fillRect(s.x,s.y,s.s,s.s);
+  }
+  /* боке-огоньки гирлянд */
+  for(const b of bokehs){
+    const a=b.base*(.55+.45*Math.sin(t*.001*b.sp+b.ph));
+    const dx=Math.sin(t*.00005+b.drift)*10;
+    cx.globalAlpha=a;
+    cx.drawImage(b.sprite,b.x+dx-b.r,b.y-b.r,b.r*2,b.r*2);
+  }
+  /* снег тремя слоями глубины */
+  for(const f of flakes){
+    f.y+=f.sp*dt*.06;
+    f.x+=Math.sin(t*.001*f.swayF+f.ph)*f.swayA*.3+wind*(.3+f.r*.2);
+    if(f.y>H+6){f.y=-6;f.x=rand(0,W);}
+    if(f.x>W+8)f.x=-8; else if(f.x<-8)f.x=W+8;
+    cx.globalAlpha=f.alpha;
+    const d=f.r*2.6;
+    cx.drawImage(snowSprites[f.layer],f.x-d/2,f.y-d/2,d,d);
+  }
+  /* падающая звезда — редкое волшебство со звоном колокольчика */
+  if(!shoot && t>nextShootAt){
+    shoot={x:rand(W*.15,W*.85),y:rand(30,H*.28),vx:-(2.6+Math.random()*2),vy:1.1+Math.random()*.9,life:0};
+    if(audio.started && audio.enabled && audio.volume>0 && !document.hidden){
+      audio.chime();
+      if(state.opened && !state.starToastShown){
+        state.starToastShown=true;
+        showToast('🌠','Падающая звезда — загадывай желание!','gold',3200);
+      }
+    }
+  }
+  if(shoot){
+    shoot.life+=dt; shoot.x+=shoot.vx*dt*.06; shoot.y+=shoot.vy*dt*.06;
+    const p=shoot.life/950, a=p<.15?p/.15:1-(p-.15)/.85;
+    if(p>=1){shoot=null;nextShootAt=t+rand(12000,26000);}
+    else{
+      const tx=shoot.x-shoot.vx*16, ty=shoot.y-shoot.vy*16;
+      const grad=cx.createLinearGradient(shoot.x,shoot.y,tx,ty);
+      grad.addColorStop(0,'rgba(255,244,214,'+(.9*a)+')');
+      grad.addColorStop(1,'rgba(255,244,214,0)');
+      cx.globalAlpha=1; cx.strokeStyle=grad; cx.lineWidth=2; cx.lineCap='round';
+      cx.beginPath();cx.moveTo(shoot.x,shoot.y);cx.lineTo(tx,ty);cx.stroke();
+      cx.globalAlpha=a; cx.drawImage(sparkSprite,shoot.x-9,shoot.y-9,18,18);
+    }
+  }
+  /* запасные частицы конфетти */
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];
+    p.life-=dt; if(p.life<=0){parts.splice(i,1);continue;}
+    p.vy+=.0011*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt;
+    cx.globalAlpha=clamp(p.life/p.max,0,1);
+    if(p.heart){
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+      cx.fillStyle=p.col;cx.font=p.size+'px serif';cx.textAlign='center';cx.textBaseline='middle';
+      cx.fillText('♥',0,0);cx.restore();
+    }else{
+      cx.drawImage(sparkSprite,p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+    }
+  }
+  cx.globalAlpha=1;
+
+  /* плавный 3D-наклон + блик */
+  const k = dragging ? .3 : .11;
+  cRX=lerp(cRX,tRX,k); cRY=lerp(cRY,tRY,k);
+  tiltWrap.style.transform=`rotateX(${cRX.toFixed(2)}deg) rotateY(${cRY.toFixed(2)}deg)`;
+  gX=lerp(gX,gTX,.14); gY=lerp(gY,gTY,.14); gO=lerp(gO,gTO,.1);
+  card.style.setProperty('--gx',gX.toFixed(1)+'%');
+  card.style.setProperty('--gy',gY.toFixed(1)+'%');
+  glare.style.opacity=gO.toFixed(3);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================================================================
+   КОНФЕТТИ: золотые искры + сердечки (CDN, с запасным вариантом)
+   ================================================================ */
+const GOLD_COLORS=['#ffd98a','#f6c667','#f0a848','#fff4e0','#ff9e7d'];
+const PARTY_COLORS=['#ffd98a','#f6c667','#ff7fa2','#e85d8a','#fff4e0','#9db8e8'];
+/* палитра финального салюта: золото, красный, белый */
+const FINALE_GOLD=['#ffd98a','#f6c667','#f0a848','#fff0c4'];
+const FINALE_RED=['#ff4d5e','#e8324a','#ff7fa2','#c81e3a'];
+const FINALE_WHITE=['#ffffff','#fff4e0','#f4f7ff','#dfe8ff'];
+let heartShape=null, shapesMix=['circle','square'], starShape=null, sparkleShape=null;
+try{
+  if(window.confetti && confetti.shapeFromText){
+    heartShape=confetti.shapeFromText({text:'❤️',scalar:2});
+    shapesMix=['circle','square',heartShape,heartShape];
+    starShape=confetti.shapeFromText({text:'⭐',scalar:2});
+    sparkleShape=confetti.shapeFromText({text:'✨',scalar:2});
+  }
+}catch(e){/* старые версии библиотеки — обойдёмся кружочками */}
+function finaleShapes(){
+  return starShape?['circle','square',starShape,sparkleShape||starShape]:['circle','square'];
+}
+
+function fire(opts){
+  if(window.confetti){
+    confetti(Object.assign({disableForReducedMotion:true,zIndex:100},opts));
+  }else{
+    fallbackBurst(opts.particleCount||30,(opts.particleCount||30)>60);
+  }
+}
+function smallBurst(){ // при каждом переключении карточки
+  fire({particleCount:26,spread:78,startVelocity:27,gravity:.85,ticks:130,scalar:.9,
+        origin:{x:.5,y:.38},colors:GOLD_COLORS.concat(['#ff7fa2']),shapes:shapesMix});
+}
+function heartBurst(){
+  fire({particleCount:44,spread:95,startVelocity:30,gravity:.9,ticks:160,scalar:1.25,
+        origin:{x:.5,y:.4},colors:['#ff7fa2','#e85d8a','#ffd98a','#fff4e0'],
+        shapes:heartShape?[heartShape]:['circle']});
+}
+function bigSalute(){ // праздничный салют купона
+  flash();
+  if(!window.confetti){fallbackBurst(110,true);return;}
+  fire({particleCount:95,spread:105,startVelocity:40,gravity:.9,ticks:190,scalar:1.05,
+        origin:{x:.5,y:.42},colors:PARTY_COLORS,shapes:shapesMix});
+  const end=Date.now()+1500;
+  (function frame(){
+    fire({particleCount:5,angle:60,spread:58,startVelocity:46,origin:{x:0,y:.78},colors:PARTY_COLORS,shapes:shapesMix,ticks:170});
+    fire({particleCount:5,angle:120,spread:58,startVelocity:46,origin:{x:1,y:.78},colors:PARTY_COLORS,shapes:shapesMix,ticks:170});
+    if(Date.now()<end)requestAnimationFrame(frame);
+  })();
+  setTimeout(()=>fire({particleCount:36,spread:130,startVelocity:24,gravity:.8,ticks:180,scalar:1.7,
+        origin:{x:.5,y:.34},colors:['#ff7fa2','#ffd98a','#e85d8a'],shapes:heartShape?[heartShape]:['circle']}),380);
+}
+
+/* ---- ФИНАЛЬНЫЙ МНОГОЗАЛПОВЫЙ САЛЮТ: ~4.5 секунды, волны с трёх сторон ---- */
+function clearSaluteTimers(){
+  state.saluteTimers.forEach(id=>clearTimeout(id));
+  state.saluteTimers.length=0;
+}
+function grandSalute(){
+  const gen=++state.saluteGen;          // защита от наложения старых волн
+  clearSaluteTimers();
+  flash();
+  const later=(delay,fn)=>{
+    state.saluteTimers.push(setTimeout(()=>{if(gen===state.saluteGen)fn();},delay));
+  };
+  if(!window.confetti){                 // запасной вариант на своём canvas
+    [0,420,860,1320,1800,2300,2850,3400,4000,4500].forEach(d=>later(d,()=>fallbackBurst(64,true)));
+    return;
+  }
+  const shapes=finaleShapes();
+  const starRain=starShape?[starShape,starShape,'circle']:['circle','square'];
+  const volley=(colors,count,spread)=>{
+    fire({particleCount:count,angle:60,spread,startVelocity:52,origin:{x:0,y:.74},colors,shapes,scalar:1.1,ticks:220,gravity:.85});
+    fire({particleCount:count,angle:120,spread,startVelocity:52,origin:{x:1,y:.74},colors,shapes,scalar:1.1,ticks:220,gravity:.85});
+    fire({particleCount:Math.round(count*1.3),spread:125,startVelocity:38,origin:{x:.5,y:.4},colors,shapes,scalar:1.15,ticks:240,gravity:.8});
+  };
+  later(0,   ()=>volley(FINALE_GOLD,40,62));
+  later(700, ()=>volley(FINALE_RED,36,66));
+  later(1400,()=>volley(FINALE_WHITE,36,70));
+  later(2100,()=>volley(FINALE_GOLD.concat(FINALE_RED),42,74));
+  later(2850,()=>volley(FINALE_WHITE.concat(FINALE_GOLD),42,78));
+  later(3550,()=>volley(FINALE_RED.concat(FINALE_WHITE),44,82));
+  later(4300,()=>{                      // кульминация + дождь из звёздочек
+    fire({particleCount:120,spread:150,startVelocity:44,origin:{x:.5,y:.44},
+          colors:FINALE_GOLD.concat(FINALE_WHITE,FINALE_RED),shapes,scalar:1.25,ticks:260,gravity:.78});
+    fire({particleCount:54,spread:170,startVelocity:10,gravity:.5,decay:.95,origin:{x:.5,y:-.05},
+          colors:FINALE_GOLD.concat(FINALE_WHITE),shapes:starRain,scalar:1.6,ticks:300});
+  });
+  /* непрерывные боковые струи все 4.5 секунды (с троттлингом ради FPS) */
+  const end=performance.now()+4500;let lastEmit=0;
+  (function stream(now){
+    if(gen!==state.saluteGen)return;
+    if(now-lastEmit>70){
+      lastEmit=now;
+      const cols=[FINALE_GOLD,FINALE_RED,FINALE_WHITE][Math.floor(Math.random()*3)];
+      fire({particleCount:2,angle:60,spread:50,startVelocity:48,origin:{x:0,y:.8},colors:cols,shapes,scalar:.95,ticks:190});
+      fire({particleCount:2,angle:120,spread:50,startVelocity:48,origin:{x:1,y:.8},colors:cols,shapes,scalar:.95,ticks:190});
+    }
+    if(now<end)requestAnimationFrame(stream);
+  })(performance.now());
+}
+function flash(){flashEl.classList.remove('go');void flashEl.offsetWidth;flashEl.classList.add('go');}
+
+/* ================================================================
+   ЗВУК: нежная музыкальная шкатулка на Web Audio API.
+   Мелодия «Тихая ночь» (общественное достояние) в аранжировке
+   музыкальной шкатулки: кристальные обертоны, эхо-дилей,
+   мягкий арпеджированный аккомпанемент. Никаких mp3.
+   Громкость: master GainNode, плавная регулировка ползунком 0–100%,
+   старт на уютных 10%. Плюс новогодние куранты для финала.
+   ================================================================ */
+const audio = {
+  ctx:null, master:null, musicBus:null, sfxBus:null, delay:null,
+  started:false, enabled:true,
+  volume:.10, lastVolume:.10,      // старт 10% и последняя ненулевая громкость
+  timer:0,
+  BEAT:60/72, LOOP:72, events:[], evIdx:0, loopN:0, startAt:0, noiseBuf:null,
+  chimeNodes:[], chimeUntil:0,     // живые узлы курантов (чтобы гасить перезвон)
+
+  init(){
+    if(this.ctx)return;
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    const ctx=this.ctx=new AC();
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.knee.value=20;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.25;
+    comp.connect(ctx.destination);
+    this.master=ctx.createGain();this.master.gain.value=this.enabled?this.volume:0;this.master.connect(comp);
+    this.musicBus=ctx.createGain();this.musicBus.gain.value=.5;this.musicBus.connect(this.master);
+    this.sfxBus=ctx.createGain();this.sfxBus.gain.value=.85;this.sfxBus.connect(this.master);
+    /* сонное эхо шкатулки */
+    const send=ctx.createGain();send.gain.value=.3;
+    const dl=ctx.createDelay(1.2);dl.delayTime.value=.42;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;
+    const fb=ctx.createGain();fb.gain.value=.34;
+    const wet=ctx.createGain();wet.gain.value=.4;
+    this.musicBus.connect(send);send.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);
+    dl.connect(wet);wet.connect(this.master);
+    /* буфер шума для «вжуха» карточки и удара колокола */
+    const len=ctx.sampleRate;
+    this.noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+    const d=this.noiseBuf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    this.buildScore();
+  },
+
+  buildScore(){
+    /* «Тихая ночь» — 24 такта по 3 доли, темп 72 */
+    const MEL=[
+      [[67,1.5],[69,.5],[67,1]],[[64,3]],
+      [[67,1.5],[69,.5],[67,1]],[[64,3]],
+      [[74,2],[74,1]],[[71,3]],
+      [[72,2],[72,1]],[[67,3]],
+      [[69,2],[69,1]],[[72,1.5],[71,.5],[69,1]],
+      [[67,1.5],[69,.5],[67,1]],[[64,3]],
+      [[69,2],[69,1]],[[72,1.5],[71,.5],[69,1]],
+      [[67,1.5],[69,.5],[67,1]],[[64,3]],
+      [[74,2],[74,1]],[[77,1.5],[74,.5],[71,1]],
+      [[72,3]],[[76,3]],
+      [[72,1],[67,1],[64,1]],[[67,1.5],[65,.5],[62,1]],
+      [[60,3]],[]
+    ];
+    const PROG=['C','C','C','C','G','G','C','C','F','F','C','C','F','F','C','C','G','G','C','C','C','G','C','C'];
+    const CH={C:[48,60,64],G:[55,59,62],F:[53,57,60]};
+    const ev=[];let b=0;
+    MEL.forEach((bar,i)=>{
+      let bb=b;
+      bar.forEach(([m,d])=>{ev.push({b:bb,m,v:.5,ring:2.2});bb+=d;});
+      const c=CH[PROG[i]];
+      ev.push({b:b,m:c[0],v:.24,ring:1.6});
+      ev.push({b:b+1,m:c[1],v:.16,ring:1.1});
+      ev.push({b:b+2,m:c[2],v:.16,ring:1.1});
+      b+=3;
+    });
+    ev.push({b:70,m:84,v:.11,ring:2.6}); // далёкий высокий отзвук перед новым кругом
+    ev.sort((a,b2)=>a.b-b2.b);
+    this.events=ev;
+  },
+
+  note(m,t,v,ring,bus){
+    const ctx=this.ctx;if(!ctx)return;
+    const f=440*Math.pow(2,(m-69)/12);
+    const env=ctx.createGain();
+    env.gain.setValueAtTime(.0001,t);
+    env.gain.linearRampToValueAtTime(v,t+.006);
+    env.gain.exponentialRampToValueAtTime(.0001,t+ring);
+    env.connect(bus||this.musicBus);
+    [[1,1],[2,.4],[5.4,.14]].forEach(([ratio,amp])=>{ // кристальные обертоны шкатулки
+      const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*ratio;
+      const g=ctx.createGain();g.gain.value=amp;
+      o.connect(g);g.connect(env);
+      o.start(t);o.stop(t+ring+.1);
+      o.onended=()=>{o.disconnect();g.disconnect();};
+    });
+    setTimeout(()=>env.disconnect(),(t-ctx.currentTime+ring+.3)*1000);
+  },
+
+  /* низкий колокол с негармоническими обертонами — тембр курантов */
+  bell(m,t,v,dur,reg){
+    const ctx=this.ctx;if(!ctx)return;
+    const f=440*Math.pow(2,(m-69)/12);
+    const out=ctx.createGain();out.gain.value=1;out.connect(this.sfxBus);
+    const partials=[[.5,.55,1],[1,1,.92],[1.19,.34,.7],[1.56,.3,.58],[2,.4,.5],[2.66,.18,.36]];
+    partials.forEach(([ratio,amp,dec])=>{
+      const o=ctx.createOscillator();o.type='sine';
+      o.frequency.value=f*ratio*(1+(Math.random()-.5)*.003);
+      const g=ctx.createGain();
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.linearRampToValueAtTime(v*amp,t+.006);
+      g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.25,dur*dec));
+      o.connect(g);g.connect(out);
+      o.start(t);o.stop(t+dur+.2);
+      o.onended=()=>{o.disconnect();g.disconnect();};
+      if(reg)reg.push({o,g});
+    });
+    /* металлический удар молота по колоколу */
+    const src=ctx.createBufferSource();src.buffer=this.noiseBuf;
+    const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*4;bp.Q.value=.8;
+    const ng=ctx.createGain();
+    ng.gain.setValueAtTime(v*.22,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.12);
+    src.connect(bp);bp.connect(ng);ng.connect(out);
+    src.start(t);src.stop(t+.16);
+    src.onended=()=>{src.disconnect();bp.disconnect();ng.disconnect();};
+    setTimeout(()=>out.disconnect(),(t-ctx.currentTime+dur+.6)*1000);
+  },
+
+  schedule(){
+    if(!this.ctx||!this.started)return;
+    const ahead=this.ctx.currentTime+.9;
+    for(;;){
+      const ev=this.events[this.evIdx];
+      const t=this.startAt+(ev.b+this.loopN*this.LOOP)*this.BEAT;
+      if(t>ahead)break;
+      if(t>this.ctx.currentTime-.05){
+        this.note(ev.m,t+(Math.random()-.5)*.01,ev.v*(0.92+Math.random()*.16),ev.ring);
+      }
+      this.evIdx++;
+      if(this.evIdx>=this.events.length){this.evIdx=0;this.loopN++;}
+    }
+  },
+
+  start(){
+    this.init();if(!this.ctx)return;
+    if(this.ctx.state==='suspended')this.ctx.resume();
+    if(this.started)return;
+    this.started=true;
+    this.startAt=this.ctx.currentTime+.25;
+    this.evIdx=0;this.loopN=0;
+    this.schedule();
+    this.timer=setInterval(()=>this.schedule(),180);
+    refreshSoundBtn();
+  },
+
+  setEnabled(on){
+    this.enabled=on;
+    if(this.ctx){
+      const t=this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(on?this.volume:0,t,.05);
+      if(on&&this.ctx.state==='suspended')this.ctx.resume();
+    }
+    refreshSoundBtn();
+  },
+
+  /* плавная регулировка громкости через master GainNode (0..1) */
+  setVolume(v){
+    v=clamp(v,0,1);
+    this.volume=v;
+    if(v>0)this.lastVolume=v;
+    if(this.ctx&&this.enabled){
+      const t=this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(v,t,.03); // без щелчков
+    }
+    updateVolUI();
+  },
+
+  /* --- звуки событий: каждый привязан к тому, что видно на экране --- */
+  swish(){ // карточка улетает
+    if(!this.ctx)return;const ctx=this.ctx,t=ctx.currentTime;
+    const src=ctx.createBufferSource();src.buffer=this.noiseBuf;src.playbackRate.value=rand(.9,1.1);
+    const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(2100,t+.18);
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.085,t+.05);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.24);
+    src.connect(bp);bp.connect(g);g.connect(this.sfxBus);
+    src.start(t);src.stop(t+.3);
+  },
+  openSwell(){ // капсула открывается
+    if(!this.ctx)return;const t=this.ctx.currentTime;
+    [72,76,79,84,88].forEach((m,i)=>this.note(m,t+.1+i*.09,.4,1.8));
+    [48,55,64].forEach(m=>{ // тёплая подушка
+      const o=this.ctx.createOscillator();o.type='sine';o.frequency.value=440*Math.pow(2,(m-69)/12);
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.5);
+      g.gain.exponentialRampToValueAtTime(.0001,t+3);
+      o.connect(g);g.connect(this.musicBus);o.start(t);o.stop(t+3.1);
+      o.onended=()=>{o.disconnect();g.disconnect();};
+    });
+  },
+  couponFanfare(){ // золотой купон
+    if(!this.ctx)return;const t=this.ctx.currentTime;
+    [72,76,79,84,88,91,96].forEach((m,i)=>this.note(m,t+i*.055,.32,1.6));
+  },
+  chime(){ // падающая звезда
+    if(!this.ctx)return;
+    this.note(96,this.ctx.currentTime+.02,.12,2.6);
+  },
+  complete(){ // круг причин завершён
+    if(!this.ctx)return;const t=this.ctx.currentTime;
+    this.note(79,t,.3,2);this.note(84,t+.14,.3,2.4);
+  },
+
+  /* --- НОВОГОДНИЕ КУРАНТЫ: 8 ударов + финальный аккорд и колокольчики --- */
+  chimes(){
+    if(!this.ctx)return;
+    this.stopChimes();
+    const ctx=this.ctx,t=ctx.currentTime+.06,reg=this.chimeNodes;
+    /* шкатулка вежливо отступает на время перезвона */
+    this.musicBus.gain.cancelScheduledValues(t);
+    this.musicBus.gain.setTargetAtTime(.14,t,.25);
+    this.musicBus.gain.setTargetAtTime(.5,t+5.4,.9);
+    const roots=[48,55,53,48,55,53,48,43]; // C G F C G F C G
+    roots.forEach((r,i)=>{
+      const st=t+i*.6;
+      this.bell(r,st,.5,4.6,reg);
+      this.bell(r+12,st+.012,.24,3.2,reg);
+      this.bell(r+19,st+.02,.16,2.6,reg);
+    });
+    const fin=t+4.9;                      // большой финальный удар
+    this.bell(48,fin,.6,6.5,reg);
+    this.bell(60,fin+.01,.3,5,reg);
+    this.bell(67,fin+.02,.22,4.2,reg);
+    [72,76,79,84,88,91,96].forEach((m,i)=>this.note(m,fin+.25+i*.075,.3,2.2,this.sfxBus));
+    this.chimeUntil=fin+6.5;
+  },
+  stopChimes(){
+    if(!this.ctx)return;
+    const now=this.ctx.currentTime;
+    this.chimeNodes.forEach(({o,g})=>{
+      try{
+        g.gain.cancelScheduledValues(now);
+        g.gain.setTargetAtTime(.0001,now,.05);
+        o.stop(now+.25);
+      }catch(e){}
+    });
+    this.chimeNodes.length=0;
+    this.chimeUntil=0;
+  },
+  restoreMusic(){
+    if(!this.ctx)return;
+    const t=this.ctx.currentTime;
+    this.musicBus.gain.cancelScheduledValues(t);
+    this.musicBus.gain.setTargetAtTime(.5,t,.3);
+  }
+};
+
+/* Сохранённые настройки: запоминаем только mute.
+   Громкость намеренно не восстанавливаем — каждое открытие капсулы
+   начинается с уютных 10%, чтобы музыка звучала совсем ненавязчиво. */
+try{
+  const s=localStorage.getItem('capsule_sound');
+  if(s!==null)audio.enabled=s==='1';
+}catch(e){}
+
+/* ================================================================
+   УМНЫЙ КОМПАКТНЫЙ РЕГУЛЯТОР ГРОМКОСТИ
+   ПК — раскрытие по наведению (CSS) и по фокусу; клик = mute.
+   Сенсор — первый тап раскрывает капсулу, следующий тап по иконке
+   включает/выключает звук; сворачивание через 3 c после ползунка
+   или по тапу вне блока.
+   ================================================================ */
+let dockOpen=false, dockTimer=0, volDragging=false;
+
+function openDock(){
+  clearTimeout(dockTimer);
+  if(dockOpen)return;
+  dockOpen=true;
+  audioDock.classList.add('expanded');
+  document.body.classList.add('dock-open');
+  soundBtn.setAttribute('aria-expanded','true');
+  refreshSoundBtn();
+}
+function closeDock(){
+  clearTimeout(dockTimer);
+  if(!dockOpen)return;
+  dockOpen=false;
+  audioDock.classList.remove('expanded');
+  document.body.classList.remove('dock-open');
+  soundBtn.setAttribute('aria-expanded','false');
+  refreshSoundBtn();
+}
+function armDockTimer(ms){
+  clearTimeout(dockTimer);
+  dockTimer=setTimeout(()=>{ if(!volDragging) closeDock(); },ms);
+}
+
+/* ---------------- UI громкости ---------------- */
+function isAudible(){return audio.enabled && audio.volume>0;}
+
+function updateVolUI(){
+  const pct=Math.round(audio.volume*100);
+  volSlider.value=pct;
+  volSlider.style.setProperty('--fill',pct+'%');
+  volValue.textContent=pct+'%';
+  volSlider.setAttribute('aria-valuetext',pct+'%');
+  audioDock.classList.toggle('muted',!isAudible());
+}
+function refreshSoundBtn(){
+  const on=isAudible();
+  soundBtn.classList.toggle('muted',!on);
+  soundBtn.classList.toggle('playing',on&&audio.started);
+  soundBtn.setAttribute('aria-pressed',String(on));
+  /* на сенсорном экране свёрнутая кнопка сначала открывает регулятор */
+  const opener = !HOVERABLE.matches && !dockOpen;
+  const label = opener ? 'Открыть регулятор громкости' : (on?'Выключить звук':'Включить звук');
+  soundBtn.setAttribute('aria-label',label);
+  soundBtn.title = opener ? 'Громкость и звук' : label+' (M)';
+  audioDock.classList.toggle('muted',!on);
+}
+function toggleSound(){
+  if(isAudible()){
+    audio.setEnabled(false);
+  }else{
+    if(audio.volume===0)audio.setVolume(audio.lastVolume||.10); // возвращаем прошлую громкость
+    audio.setEnabled(true);
+    if(state.opened&&!audio.started)audio.start();
+  }
+  try{localStorage.setItem('capsule_sound',audio.enabled?'1':'0');}catch(e){}
+  refreshSoundBtn();updateVolUI();
+}
+
+soundBtn.addEventListener('click',()=>{
+  if(!HOVERABLE.matches){
+    if(!dockOpen){ openDock(); armDockTimer(4500); return; } // первый тап — раскрываем капсулу
+    toggleSound();                                           // повторный тап — mute/unmute
+    armDockTimer(3000);
+    return;
+  }
+  toggleSound();                                             // ПК: клик всегда mute/unmute
+});
+
+/* движение ползунка: живая громкость; если было muted — размьючиваем */
+volSlider.addEventListener('input',()=>{
+  clearTimeout(dockTimer);
+  const v=Number(volSlider.value)/100;
+  audio.setVolume(v);
+  if(v>0&&!audio.enabled){
+    audio.setEnabled(true);
+    try{localStorage.setItem('capsule_sound','1');}catch(e){}
+    if(state.opened&&!audio.started)audio.start();
+  }
+  refreshSoundBtn();
+});
+volSlider.addEventListener('pointerdown',()=>{
+  volDragging=true;
+  openDock();                       // держим капсулу открытой, даже если курсор уйдёт
+  clearTimeout(dockTimer);
+});
+function releaseSlider(){
+  if(!volDragging)return;
+  volDragging=false;
+  if(!HOVERABLE.matches){armDockTimer(3000);}                // телефон: 3 секунды и сворачиваем
+  else if(!audioDock.matches(':hover')){closeDock();}        // ПК: свернуть, если курсор уже вне
+}
+addEventListener('pointerup',releaseSlider);
+addEventListener('pointercancel',releaseSlider);
+volSlider.addEventListener('change',()=>{ if(!HOVERABLE.matches)armDockTimer(3000); });
+volSlider.addEventListener('keyup',()=>{ if(!HOVERABLE.matches)armDockTimer(3000); });
+
+/* клавиатурная доступность: фокус раскрывает капсулу */
+audioDock.addEventListener('focusin',openDock);
+audioDock.addEventListener('focusout',()=>{
+  setTimeout(()=>{
+    if(!audioDock.contains(document.activeElement)&&!audioDock.matches(':hover')&&!volDragging)closeDock();
+  },0);
+});
+/* тап вне блока — сворачиваем (сенсор) */
+document.addEventListener('pointerdown',e=>{
+  if(dockOpen&&!audioDock.contains(e.target))closeDock();
+},true);
+
+updateVolUI();
+refreshSoundBtn();
+
+/* вежливость: прячем вкладку — музыка засыпает; возвращаемся — просыпается */
+document.addEventListener('visibilitychange',()=>{
+  if(!audio.ctx||!audio.started)return;
+  if(document.hidden)audio.ctx.suspend();
+  else if(audio.enabled)audio.ctx.resume();
+});
+/* iOS иногда «замораживает» контекст — оживляем любым касанием */
+addEventListener('pointerdown',()=>{
+  if(audio.ctx&&audio.enabled&&audio.ctx.state==='suspended'&&state.opened)audio.ctx.resume();
+});
+
+/* ================================================================
+   ТОСТЫ
+   ================================================================ */
+let toastTimer=0;
+function showToast(icon,text,tone,dur){
+  toastIcon.textContent=icon;
+  toastText.textContent=text;
+  toastEl.className=tone?('tone-'+tone):'';
+  clearTimeout(toastTimer);
+  toastEl.classList.add('show');
+  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),dur||3000);
+}
+
+/* ================================================================
+   КОЛОДЫ И КАРТОЧКИ
+   ================================================================ */
+function drawReason(){
+  if(state.reasonPos>=state.reasonDeck.length){
+    if(state.reasonsEverShown>0)state.celebrateCycle=true;
+    state.reasonDeck=shuffle(reasons.map((_,i)=>i));
+    state.reasonPos=0;
+    state.cycle++;
+  }
+  const idx=state.reasonDeck[state.reasonPos++];
+  state.reasonsEverShown++;
+  const r=reasons[idx];
+  return {type:'reason',emoji:r.e,text:r.t};
+}
+function drawCoupon(){
+  if(state.couponPos>=state.couponDeck.length){
+    if(state.couponsDrawn>0)state.couponDeckRefreshed=true;
+    state.couponDeck=shuffle(coupons.map((_,i)=>i));
+    state.couponPos=0;
+  }
+  const idx=state.couponDeck[state.couponPos++];
+  state.couponsDrawn++;
+  const c=coupons[idx];
+  return {type:'coupon',emoji:c.e,title:c.title,desc:c.desc,ord:((state.couponsDrawn-1)%coupons.length)+1};
+}
+function createCard(){
+  state.openedCount++;
+  const isCoupon = state.openedCount%10===0; // каждая 10-я — особенная
+  const data = isCoupon?drawCoupon():drawReason();
+  data.num=state.openedCount;
+  data.fresh=true;
+  data.snap={pos:state.reasonPos,cycle:state.cycle};
+  return data;
+}
+
+function renderCard(data){
+  card.classList.toggle('coupon',data.type==='coupon');
+  if(data.type==='coupon'){
+    badge.textContent='✨ Новогодний купон · #'+data.num;
+    reasonText.hidden=true;
+    couponBlock.hidden=false;
+    couponTitle.textContent=data.title;
+    couponDesc.textContent=data.desc;
+    couponNote.innerHTML='Действителен весь <b>'+CONFIG.year+' год</b>. Активируется по предъявлению скриншота и крепких объятий.';
+    footLeft.textContent='купон '+data.ord+' / '+coupons.length;
+    footRight.textContent='скриншот + объятия ♥';
+  }else{
+    badge.textContent='Воспоминание и причина #'+data.num;
+    couponBlock.hidden=true;
+    reasonText.hidden=false;
+    reasonText.textContent=data.text;
+    footLeft.textContent='причина '+data.snap.pos+' / '+reasons.length+' · круг '+data.snap.cycle;
+    footRight.textContent='♥ '+data.num;
+  }
+  cardIcon.textContent=data.emoji;
+  cardIcon.style.animation='none';void cardIcon.offsetWidth;cardIcon.style.animation='';
+  /* прогресс круга причин */
+  progLabel.textContent=data.snap.pos+' / '+reasons.length;
+  barFill.style.width=(data.snap.pos/reasons.length*100).toFixed(1)+'%';
+  /* подсказка внизу: счётчик до купона или приглашение в финал */
+  const atEnd = data.snap.pos>=reasons.length;
+  const nextIn=10-(state.openedCount%10);
+  if(atEnd){
+    nextBtn.textContent='Открыть новогодний финал ✨';
+    couponChip.textContent='🎆 все '+reasons.length+' причин открыты — впереди кульминация!';
+  }else{
+    nextBtn.textContent='Следующая карточка ❤️';
+    couponChip.textContent = nextIn===1
+      ? '✨ следующая карточка — купон!'
+      : '✨ купон через '+nextIn+' '+plural(nextIn,['карточку','карточки','карточек']);
+  }
+}
+
+/* ---------------- анимация перелистывания ---------------- */
+const FLY_MS=300, ENTER_MS=430;
+function setSwap(transform,opacity,transition){
+  swapWrap.style.transition=transition||'none';
+  swapWrap.style.transform=transform;
+  swapWrap.style.opacity=opacity;
+}
+function commit(dir){ // dir: +1 следующая, -1 предыдущая
+  if(!state.opened||state.finaleActive)return;
+  if(state.busy){state.queued=dir;return;}
+
+  /* назад — по истории, без повторного салюта */
+  let data;
+  if(dir<0){
+    if(state.histPos<=0){springBack(true);return;}
+    state.histPos--;
+    data=state.history[state.histPos];
+    data.fresh=false;
+  }else{
+    if(state.histPos<state.history.length-1){
+      state.histPos++;
+      data=state.history[state.histPos];
+      data.fresh=false;
+    }else{
+      /* все причины круга открыты → вместо нового круга — ФИНАЛ */
+      if(state.reasonPos>=state.reasonDeck.length && state.reasonsEverShown>0){
+        showFinale();
+        return;
+      }
+      data=createCard();
+      state.history.push(data);
+      state.histPos=state.history.length-1;
+    }
+  }
+
+  state.busy=true;
+  hideArrows();
+  audio.swish();
+  const flyX=(innerWidth*.75+320)*(dir>0?-1:1);
+  setSwap(`translate3d(${flyX}px,-70px,0) rotate(${dir>0?-16:16}deg) scale(.94)`,'0',
+    `transform ${FLY_MS}ms cubic-bezier(.45,.05,.75,.4),opacity ${FLY_MS}ms ease-in`);
+
+  setTimeout(()=>{
+    renderCard(data);
+    setSwap(`translate3d(0,120px,0) rotate(${dir>0?4:-4}deg) scale(.9)`,'0','none');
+    void swapWrap.offsetWidth;
+    setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
+      `transform ${ENTER_MS}ms cubic-bezier(.18,1.15,.3,1),opacity 320ms ease-out`);
+    smallBurst(); // золотые искры и сердечки при каждом переключении
+
+    if(data.fresh&&data.type==='coupon'){
+      bigSalute();
+      audio.couponFanfare();
+      showToast('🎟️','Купон твой! Скриншот + крепкие объятия — и он активирован','gold',3600);
+    }
+    if(data.fresh&&state.celebrateCycle){
+      state.celebrateCycle=false;
+      heartBurst();
+      audio.complete();
+      showToast('❤️','Все '+reasons.length+' причин — и это только начало. Новый круг нежности!','rose',3800);
+    }
+    if(data.fresh&&state.couponDeckRefreshed){
+      state.couponDeckRefreshed=false;
+      showToast('✨','Купоны обновились — желания не заканчиваются','mint',3000);
+    }
+
+    setTimeout(()=>{
+      state.busy=false;
+      if(state.queued){const q=state.queued;state.queued=0;commit(q);}
+    },ENTER_MS);
+  },FLY_MS);
+}
+function springBack(withToast){
+  state.busy=true;
+  hideArrows();
+  setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
+    'transform 420ms cubic-bezier(.3,1.5,.4,1),opacity 300ms ease');
+  if(withToast&&performance.now()-state.lastBackToast>4000){
+    state.lastBackToast=performance.now();
+    showToast('💌','Это самая первая карточка. Дальше — только больше нежности','gold',2800);
+  }
+  setTimeout(()=>{state.busy=false;},420);
+}
+
+/* ================================================================
+   ФИНАЛ: золотая открытка, куранты и большой салют
+   ================================================================ */
+function showFinale(){
+  if(state.finaleActive)return;
+  state.finaleActive=true;
+  state.finaleShown=true;
+  state.busy=false;state.queued=0;
+  hideArrows();
+  closeDock();
+  finaleReasons.textContent=reasons.length+' '+plural(reasons.length,['причина','причины','причин']);
+  finaleCoupons.textContent=state.couponsDrawn+' '+plural(state.couponsDrawn,['купон','купона','купонов']);
+  finale.hidden=false;
+  finale.setAttribute('aria-hidden','false');
+  document.body.classList.add('finale-open');
+  finale.scrollTop=0;
+  void finale.offsetWidth;
+  finale.classList.add('shown');
+  grandSalute();                                  // многозалповый салют 4–5 секунд
+  if(isAudible())audio.chimes();                   // торжественный перезвон курантов
+  setTimeout(()=>{try{saluteAgainBtn.focus({preventScroll:true});}catch(e){}},700);
+}
+function replaySalute(){
+  grandSalute();
+  if(isAudible())audio.chimes();
+  saluteAgainBtn.classList.remove('pop');void saluteAgainBtn.offsetWidth;saluteAgainBtn.classList.add('pop');
+}
+function restartCapsule(){
+  state.saluteGen++;                               // гасим незавершённые волны салюта
+  clearSaluteTimers();
+  audio.stopChimes();
+  audio.restoreMusic();
+  state.finaleActive=false;
+  finale.classList.remove('shown');
+  finale.setAttribute('aria-hidden','true');
+  document.body.classList.remove('finale-open');
+  setTimeout(()=>{finale.hidden=true;},600);
+
+  /* полный сброс: счётчик с нуля, колоды перемешаны заново */
+  state.openedCount=0;
+  state.reasonDeck=shuffle(reasons.map((_,i)=>i));
+  state.reasonPos=0;state.reasonsEverShown=0;
+  state.cycle++;
+  state.couponDeck=shuffle(coupons.map((_,i)=>i));
+  state.couponPos=0;state.couponsDrawn=0;
+  state.history=[];state.histPos=-1;
+  state.busy=false;state.queued=0;
+  state.celebrateCycle=false;state.couponDeckRefreshed=false;
+
+  const first=createCard();
+  state.history.push(first);state.histPos=0;
+  renderCard(first);
+  setSwap('translate3d(0,120px,0) rotate(4deg) scale(.9)','0','none');
+  void swapWrap.offsetWidth;
+  setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
+    'transform 620ms cubic-bezier(.18,1.15,.3,1),opacity 450ms ease-out');
+  smallBurst();
+  showToast('🔄','Новый круг нежности: все причины перемешаны заново','gold',3200);
+  setTimeout(()=>{try{nextBtn.focus({preventScroll:true});}catch(e){}},80);
+}
+saluteAgainBtn.addEventListener('click',replaySalute);
+restartBtn.addEventListener('click',restartCapsule);
+
+/* ================================================================
+   ВВОД: кнопка, клавиатура, свайп/перетаскивание, 3D-наклон
+   ================================================================ */
+nextBtn.addEventListener('click',()=>commit(1));
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='Escape'&&dockOpen){closeDock();soundBtn.blur();volSlider.blur();return;}
+  if(e.target===volSlider)return; // ползунок живёт своей клавиатурной жизнью
+  if(!state.opened){
+    if(e.code==='Space'||e.code==='Enter'){e.preventDefault();openCapsule();}
+    return;
+  }
+  if(state.finaleActive){          // в финале клавиши принадлежат открытке
+    if(e.code==='KeyM'){toggleSound();}
+    return;
+  }
+  if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();commit(1);}
+  else if(e.code==='ArrowLeft'){e.preventDefault();commit(-1);}
+  else if(e.code==='KeyM'){toggleSound();}
+});
+
+/* --- наклон от мыши + блик --- */
+tiltWrap.addEventListener('pointermove',e=>{
+  lastPointer=performance.now();
+  if(dragging||e.pointerType==='touch'||RM)return;
+  const r=card.getBoundingClientRect();
+  const px=clamp((e.clientX-r.left)/r.width,0,1);
+  const py=clamp((e.clientY-r.top)/r.height,0,1);
+  tRY=(px-.5)*16; tRX=-(py-.5)*13;
+  gTX=px*100; gTY=py*100; gTO=.9;
+});
+tiltWrap.addEventListener('pointerleave',()=>{
+  if(dragging)return;
+  tRX=0;tRY=0;gTO=0;
+});
+
+/* --- наклон смартфона (гироскоп) --- */
+let orientAttached=false, betaBase=null;
+function attachOrientation(){
+  if(orientAttached)return;orientAttached=true;
+  addEventListener('deviceorientation',e=>{
+    if(e.beta==null||e.gamma==null||RM)return;
+    if(betaBase===null)betaBase=e.beta;
+    const land=matchMedia('(orientation: landscape)').matches;
+    let rx,ry;
+    if(land){ry=clamp(e.beta-betaBase,-24,24)/24*8;rx=clamp(e.gamma,-24,24)/24*8;}
+    else{ry=clamp(e.gamma,-24,24)/24*9;rx=-clamp(e.beta-betaBase,-24,24)/24*8;}
+    if(performance.now()-lastPointer>1200&&!dragging&&!state.busy){
+      tRX=rx;tRY=ry;
+      gTX=50+ry*2.4;gTY=40-rx*2.4;gTO=.55;
+    }
+  });
+}
+
+/* --- свайп / перетаскивание карточки (палец и мышь) --- */
+let pId=null,pStartX=0,pStartY=0,pStartT=0,pLastX=0,pLastT=0,pVel=0,pDX=0,pMoved=0;
+function hideArrows(){arrowL.style.opacity=0;arrowR.style.opacity=0;}
+
+tiltWrap.addEventListener('pointerdown',e=>{
+  if(state.busy||!state.opened||state.finaleActive)return;
+  pId=e.pointerId;pStartX=pLastX=e.clientX;pStartY=e.clientY;
+  pStartT=pLastT=performance.now();pVel=0;pDX=0;pMoved=0;
+  dragging=true;
+  card.classList.add('dragging');
+  swapWrap.style.transition='none';
+  tRX=0;tRY=0;
+  try{tiltWrap.setPointerCapture(pId);}catch(err){}
+  e.preventDefault();
+});
+tiltWrap.addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==pId)return;
+  const dx=e.clientX-pStartX, dy=e.clientY-pStartY;
+  pMoved=Math.max(pMoved,Math.abs(dx)+Math.abs(dy));
+  const now=performance.now(), dt=now-pLastT;
+  if(dt>0)pVel=(e.clientX-pLastX)/dt;
+  pLastX=e.clientX;pLastT=now;pDX=dx;
+  swapWrap.style.transform=`translate3d(${dx}px,${dy*.16}px,0) rotate(${(dx*.05).toFixed(2)}deg)`;
+  swapWrap.style.opacity=String(1-Math.min(.35,Math.abs(dx)/650));
+  const a=clamp((Math.abs(dx)-20)/90,0,1);
+  arrowL.style.opacity=dx<0?a:0;
+  arrowR.style.opacity=dx>0?a:0;
+});
+function endDrag(e,cancelled){
+  if(!dragging||e.pointerId!==pId)return;
+  dragging=false;
+  card.classList.remove('dragging');
+  try{tiltWrap.releasePointerCapture(pId);}catch(err){}
+  hideArrows();
+  const dx=pDX, elapsed=performance.now()-pStartT;
+  if(cancelled){springBack(false);return;}
+  const flick=Math.abs(pVel)>.55&&Math.abs(dx)>24;
+  if(Math.abs(dx)>90||flick){
+    commit(dx<0?1:-1);
+  }else if(pMoved<7&&elapsed<300){
+    commit(1); // лёгкое касание карточки — тоже листаем
+  }else{
+    springBack(false);
+  }
+}
+tiltWrap.addEventListener('pointerup',e=>endDrag(e,false));
+tiltWrap.addEventListener('pointercancel',e=>endDrag(e,true));
+
+/* ================================================================
+   ОТКРЫТИЕ КАПСУЛЫ: fade-out старта, мелодия на 10%, первая карточка
+   ================================================================ */
+function openCapsule(){
+  if(state.opened)return;
+  state.opened=true;
+  closeDock();
+
+  /* звук запускается внутри пользовательского жеста — играет везде.
+     Стартовая громкость — значение ползунка: уютные 10% (GainNode 0.1). */
+  audio.start();
+  audio.setEnabled(audio.enabled);
+  audio.openSwell();
+  refreshSoundBtn();
+
+  /* гироскоп: на iOS спрашиваем разрешение в этом же жесте */
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')attachOrientation();}).catch(()=>{});
+    }else attachOrientation();
+  }catch(err){}
+
+  flash();
+  fire({particleCount:70,spread:100,startVelocity:36,gravity:.85,ticks:180,scalar:1,
+        origin:{x:.5,y:.42},colors:PARTY_COLORS,shapes:shapesMix});
+
+  startScreen.classList.add('leaving');
+  startScreen.setAttribute('aria-hidden','true');
+
+  setTimeout(()=>{
+    startScreen.hidden=true;
+    /* первая карточка выплывает снизу */
+    const first=createCard();
+    state.history.push(first);state.histPos=0;
+    renderCard(first);
+    cardScreen.hidden=false;
+    cardScreen.setAttribute('aria-hidden','false');
+    setSwap('translate3d(0,120px,0) rotate(4deg) scale(.9)','0','none');
+    void cardScreen.offsetWidth;
+    cardScreen.classList.add('shown');
+    requestAnimationFrame(()=>{
+      setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
+        'transform 620ms cubic-bezier(.18,1.15,.3,1),opacity 450ms ease-out');
+    });
+    setTimeout(()=>{
+      nextBtn.focus({preventScroll:true});
+      if(!state.coachShown){
+        state.coachShown=true;
+        showToast('👆','Листай: свайп, пробел или кнопка снизу','gold',3400);
+      }
+    },750);
+  },650);
+}
+openBtn.addEventListener('click',openCapsule);
+
+/* стартовая кнопка получает фокус — Enter/пробел работают сразу */
+addEventListener('load',()=>{try{openBtn.focus({preventScroll:true});}catch(e){}});
+</script>
+</body>
+</html>
