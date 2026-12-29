@@ -897,7 +897,7 @@ function fallbackBurst(count, big){
 /* ---------------- 3D-наклон и блик ---------------- */
 let tRX=0,tRY=0,cRX=0,cRY=0;
 let gTX=50,gTY=40,gTO=0,gX=50,gY=40,gO=0;
-let lastPointer=0, dragging=false;
+let lastPointer=-1e4, dragging=false;   // lastPointer — только мышь/перо, не палец
 
 /* ---------------- главный цикл отрисовки ---------------- */
 let lastT=performance.now();
@@ -1625,6 +1625,7 @@ function commit(dir){ // dir: +1 следующая, -1 предыдущая
 
     setTimeout(()=>{
       state.busy=false;
+      pauseGyro(260);            // даём новой карточке сесть, потом включаем гироскоп
       if(state.queued){const q=state.queued;state.queued=0;commit(q);}
     },ENTER_MS);
   },FLY_MS);
@@ -1638,7 +1639,7 @@ function springBack(withToast){
     state.lastBackToast=performance.now();
     showToast('💌','Это самая первая карточка. Дальше — только больше нежности','gold',2800);
   }
-  setTimeout(()=>{state.busy=false;},420);
+  setTimeout(()=>{state.busy=false;pauseGyro(260);},420);
 }
 
 /* ================================================================
@@ -1698,6 +1699,8 @@ function restartCapsule(){
   setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
     'transform 620ms cubic-bezier(.18,1.15,.3,1),opacity 450ms ease-out');
   smallBurst();
+  recalibrateGyro();                               // новый круг — заново ловим удобный хват
+  pauseGyro(700);
   showToast('🔄','Новый круг нежности: все причины перемешаны заново','gold',3200);
   setTimeout(()=>{try{nextBtn.focus({preventScroll:true});}catch(e){}},80);
 }
@@ -1726,37 +1729,87 @@ addEventListener('keydown',e=>{
   else if(e.code==='KeyM'){toggleSound();}
 });
 
-/* --- наклон от мыши + блик --- */
+/* --- наклон от мыши + блик (палец здесь не участвует: им правит свайп) --- */
 tiltWrap.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
   lastPointer=performance.now();
-  if(dragging||e.pointerType==='touch'||RM)return;
+  if(dragging||RM)return;
   const r=card.getBoundingClientRect();
   const px=clamp((e.clientX-r.left)/r.width,0,1);
   const py=clamp((e.clientY-r.top)/r.height,0,1);
   tRY=(px-.5)*16; tRX=-(py-.5)*13;
   gTX=px*100; gTY=py*100; gTO=.9;
 });
-tiltWrap.addEventListener('pointerleave',()=>{
-  if(dragging)return;
+tiltWrap.addEventListener('pointerleave',e=>{
+  if(dragging||e.pointerType==='touch')return;
   tRX=0;tRY=0;gTO=0;
 });
 
-/* --- наклон смартфона (гироскоп) --- */
-let orientAttached=false, betaBase=null;
+/* ================================================================
+   НАКЛОН СМАРТФОНА (ГИРОСКОП)
+   • Слушатель вешается на window: на iOS — только после разрешения,
+     на Android и остальных устройствах — сразу.
+   • beta — наклон вперёд-назад относительно базового угла удержания
+     телефона в руке (≈45°), gamma — наклон влево-вправо.
+   • Итоговый поворот карточки жёстко ограничен ±15° по обеим осям,
+     поэтому она плавно живёт в руках и никогда не переворачивается.
+   • Пока палец тянет карточку (свайп) или она улетает — гироскоп
+     стоит на паузе и не конфликтует с анимацией перелистывания.
+   ================================================================ */
+const GYRO_MAX=15;          // предел поворота карточки, градусы
+const GYRO_BASE_BETA=45;    // привычный угол удержания телефона в руке
+const GYRO_SENS=.55;        // чувствительность: 1° наклона → 0.55° поворота
+const GYRO_DEAD=.35;        // мёртвая зона, чтобы карточка не дрожала в покое
+let orientAttached=false, gyroBase=GYRO_BASE_BETA, gyroCalibUntil=0, gyroHoldUntil=0;
+
+function screenAngle(){
+  const a=(screen.orientation&&typeof screen.orientation.angle==='number')
+    ? screen.orientation.angle
+    : (typeof window.orientation==='number'?window.orientation:0);
+  return ((a%360)+360)%360;
+}
+/* временная пауза гироскопа: свайп, полёт карточки, посадка новой */
+function pauseGyro(ms){ gyroHoldUntil=Math.max(gyroHoldUntil,performance.now()+ms); }
+/* первую секунду мягко подстраиваем базу под удобный хват, потом фиксируем */
+function recalibrateGyro(){ gyroBase=GYRO_BASE_BETA; gyroCalibUntil=performance.now()+1200; }
+
+function onDeviceOrientation(e){
+  if(RM||e.beta==null||e.gamma==null)return;
+  if(!state.opened||state.finaleActive)return;
+  const now=performance.now();
+  /* ПАУЗА: палец ведёт карточку, она улетает или только что приземлилась */
+  if(dragging||state.busy||now<gyroHoldUntil)return;
+  if(now-lastPointer<1200)return;              // на гибридных устройствах мышь важнее
+  if(now<gyroCalibUntil)gyroBase=lerp(gyroBase,clamp(e.beta,10,80),.08);
+
+  const b=e.beta-gyroBase;                     // вперёд-назад от базовых 45°
+  const g=e.gamma;                             // влево-вправо
+  /* переводим наклон в оси экрана: в ландшафте beta и gamma меняются ролями */
+  let x,y;
+  switch(screenAngle()){
+    case 90:  x= b; y=-g; break;
+    case 180: x=-g; y=-b; break;
+    case 270: x=-b; y= g; break;
+    default:  x= g; y= b;
+  }
+  let ry=clamp(x*GYRO_SENS,-GYRO_MAX,GYRO_MAX);
+  let rx=clamp(-y*GYRO_SENS,-GYRO_MAX,GYRO_MAX);
+  if(Math.abs(rx)<GYRO_DEAD)rx=0;
+  if(Math.abs(ry)<GYRO_DEAD)ry=0;
+  tRX=rx;tRY=ry;                               // дальше их плавно догоняет rAF-цикл
+  gTX=clamp(50+ry*2.2,6,94);
+  gTY=clamp(40-rx*2.2,6,94);
+  gTO=.55;
+}
+
 function attachOrientation(){
-  if(orientAttached)return;orientAttached=true;
-  addEventListener('deviceorientation',e=>{
-    if(e.beta==null||e.gamma==null||RM)return;
-    if(betaBase===null)betaBase=e.beta;
-    const land=matchMedia('(orientation: landscape)').matches;
-    let rx,ry;
-    if(land){ry=clamp(e.beta-betaBase,-24,24)/24*8;rx=clamp(e.gamma,-24,24)/24*8;}
-    else{ry=clamp(e.gamma,-24,24)/24*9;rx=-clamp(e.beta-betaBase,-24,24)/24*8;}
-    if(performance.now()-lastPointer>1200&&!dragging&&!state.busy){
-      tRX=rx;tRY=ry;
-      gTX=50+ry*2.4;gTY=40-rx*2.4;gTO=.55;
-    }
-  });
+  if(orientAttached)return;
+  orientAttached=true;
+  recalibrateGyro();
+  window.addEventListener('deviceorientation',onDeviceOrientation,{passive:true});
+  const recenter=()=>{recalibrateGyro();pauseGyro(500);};
+  window.addEventListener('orientationchange',recenter);
+  if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',recenter);
 }
 
 /* --- свайп / перетаскивание карточки (палец и мышь) --- */
@@ -1767,10 +1820,11 @@ tiltWrap.addEventListener('pointerdown',e=>{
   if(state.busy||!state.opened||state.finaleActive)return;
   pId=e.pointerId;pStartX=pLastX=e.clientX;pStartY=e.clientY;
   pStartT=pLastT=performance.now();pVel=0;pDX=0;pMoved=0;
-  dragging=true;
+  dragging=true;                  // гироскоп мгновенно уходит на паузу
+  pauseGyro(1200);
   card.classList.add('dragging');
   swapWrap.style.transition='none';
-  tRX=0;tRY=0;
+  tRX=0;tRY=0;                    // карточка мягко выравнивается под пальцем
   try{tiltWrap.setPointerCapture(pId);}catch(err){}
   e.preventDefault();
 });
@@ -1790,6 +1844,7 @@ tiltWrap.addEventListener('pointermove',e=>{
 function endDrag(e,cancelled){
   if(!dragging||e.pointerId!==pId)return;
   dragging=false;
+  pauseGyro(450);                 // пауза до конца жеста: анимации не спорят
   card.classList.remove('dragging');
   try{tiltWrap.releasePointerCapture(pId);}catch(err){}
   hideArrows();
@@ -1822,11 +1877,16 @@ function openCapsule(){
   audio.openSwell();
   refreshSoundBtn();
 
-  /* гироскоп: на iOS спрашиваем разрешение в этом же жесте */
+  /* ГИРОСКОП: на iOS сначала спрашиваем разрешение строго внутри жеста,
+     на Android и остальных устройствах слушатель вешается сразу. */
   try{
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')attachOrientation();}).catch(()=>{});
-    }else attachOrientation();
+    if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission()
+        .then(res=>{ if(res==='granted')attachOrientation(); })
+        .catch(()=>{});
+    }else{
+      attachOrientation();
+    }
   }catch(err){}
 
   flash();
@@ -1847,6 +1907,8 @@ function openCapsule(){
     setSwap('translate3d(0,120px,0) rotate(4deg) scale(.9)','0','none');
     void cardScreen.offsetWidth;
     cardScreen.classList.add('shown');
+    recalibrateGyro();                 // ловим удобный хват в момент появления карточки
+    pauseGyro(900);                    // пока карточка выплывает — гироскоп молчит
     requestAnimationFrame(()=>{
       setSwap('translate3d(0,0,0) rotate(0deg) scale(1)','1',
         'transform 620ms cubic-bezier(.18,1.15,.3,1),opacity 450ms ease-out');
